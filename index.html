@@ -1,1334 +1,1545 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura – Safety &amp; Empowerment</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aura — Personal Safety &amp; Empowerment Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fff5f8;
-      --bg-elevated: #ffffff;
-      --bg-soft: #ffe8f0;
-      --bg-card: #fff0f5;
-      --border: #f6c8d8;
-      --text: #3b1325;
-      --text-muted: #8a4b66;
-      --accent: #e11d74;
-      --accent-soft: #ffd6e7;
-      --accent-strong: #be125d;
+      --bg: #fff9fa;
+      --surface: #ffffff;
+      --surface-alt: #fff1f4;
+      --border: #f3d0d8;
+      --ink: #1f1216;
+      --ink-muted: #6e4f58;
+      --primary: #be185d;
+      --primary-hover: #9d174d;
+      --primary-soft: #fce7f3;
       --sos: #dc2626;
-      --sos-soft: #fee2e2;
-      --shadow: 0 12px 32px -10px rgba(225, 29, 116, 0.18);
-      --calc-shell: #ffe4ee;
-      --calc-screen: #fff8fb;
-      --calc-num: #ffffff;
-      --calc-op: #fbcfe8;
-      --calc-eq: #ec4899;
+      --sos-dark: #991b1b;
+      --shadow: 0 4px 20px -2px rgba(190, 24, 93, 0.08);
+      --radius: 16px;
     }
 
-    body.dark-theme {
-      --bg: #1c0912;
-      --bg-elevated: #2a0e1b;
-      --bg-soft: #381224;
-      --bg-card: #2f101e;
-      --border: #5c1e3a;
-      --text: #ffeaf2;
-      --text-muted: #e09bb7;
-      --accent: #f472b6;
-      --accent-soft: #4a152e;
-      --accent-strong: #ff8ec7;
+    [data-theme="dark"] {
+      --bg: #140b0e;
+      --surface: #1f1116;
+      --surface-alt: #2b171e;
+      --border: #44232e;
+      --ink: #fdf2f5;
+      --ink-muted: #c9a4b0;
+      --primary: #f472b6;
+      --primary-hover: #f9a8d4;
+      --primary-soft: rgba(244, 114, 182, 0.14);
       --sos: #ef4444;
-      --sos-soft: #450a0a;
-      --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65);
-      --calc-shell: #361223;
-      --calc-screen: #220a15;
-      --calc-num: #45172d;
-      --calc-op: #5c1c3b;
-      --calc-eq: #db2777;
+      --sos-dark: #7f1d1d;
+      --shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; width: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
+      color: var(--ink);
+      overflow: hidden;
       transition: background 0.25s ease, color 0.25s ease;
-      padding-bottom: 84px;
     }
 
-    .app-shell {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px;
+    #app {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
-    /* Header */
-    .topbar {
+    header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 16px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-      position: sticky;
-      top: 10px;
-      z-index: 30;
+      padding: 14px 28px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+      flex-shrink: 0;
     }
 
-    .brand {
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #e11d48);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+
+    .workspace { display: flex; flex: 1; overflow: hidden; }
+
+    nav {
+      width: 230px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    nav button {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-tag {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      padding: 8px 12px;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 0;
       border-radius: 12px;
-      font-size: 0.85rem;
+      background: transparent;
+      color: var(--ink-muted);
+      font: inherit;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: all 0.2s ease;
+      text-align: left;
     }
+    nav button:hover { background: var(--surface-alt); color: var(--ink); }
+    nav button.on { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .btn-sos {
-      background: var(--sos);
-      color: #fff;
-      border-color: var(--sos);
-    }
-
-    /* Main Grid */
-    .main-grid {
+    main {
+      flex: 1;
+      width: 100%;
+      overflow-y: auto;
+      padding: 28px 36px 48px;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+      align-content: start;
     }
 
-    @media (min-width: 860px) {
-      body {
-        padding-bottom: 28px;
+    main > * { animation: fadeSlide 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+
+    @media (max-width: 1100px) {
+      .col-8, .col-4 { grid-column: span 12; }
+      .col-6 { grid-column: span 6; }
+    }
+    @media (max-width: 820px) {
+      .workspace { flex-direction: column; }
+      nav {
+        order: 2;
+        width: 100%;
+        flex-direction: row;
+        padding: 8px 6px;
+        border-right: 0;
+        border-top: 1px solid var(--border);
       }
-      .main-grid {
-        grid-template-columns: 1.25fr 0.85fr;
-        align-items: start;
+      nav button {
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 4px;
+        font-size: 11px;
+        text-align: center;
       }
+      main { padding: 18px 16px 32px; gap: 16px; }
+      .col-6 { grid-column: span 12; }
+      header { padding: 12px 16px; }
+      .brand-sub { display: none; }
     }
 
     .card {
-      background: var(--bg-elevated);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: var(--radius);
+      padding: 22px;
       box-shadow: var(--shadow);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .card:hover { border-color: var(--primary); }
 
-    .card:hover {
-      transform: translateY(-2px);
-    }
-
-    .section-head {
+    .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 750;
-    }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 0.84rem;
-    }
-
-    /* Role Tabs */
-    .role-pills {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 6px;
+      gap: 12px;
       margin-bottom: 14px;
-      scrollbar-width: thin;
     }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .card-title svg { color: var(--primary); flex-shrink: 0; }
+    h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    p, li { font-size: 14px; line-height: 1.6; }
+    .mut { color: var(--ink-muted); font-size: 13px; }
 
-    .role-pill {
-      flex: 0 0 auto;
-      padding: 7px 12px;
-      border-radius: 999px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+    [data-theme="dark"] .btn { color: #1f1216; }
+    .btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn.g { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--border); }
+    .btn.g:hover { border-color: var(--primary); }
+    .btn.s { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .badge.al { background: var(--sos); color: #fff; }
+
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
-      font-size: 0.8rem;
+      border-radius: 99px;
+      padding: 7px 14px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      font: inherit;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--ink); }
+    .pill.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-theme="dark"] .pill.on { color: #1f1216; }
+
+    .role-hero { background: linear-gradient(135deg, var(--surface), var(--surface-alt)); border: 1px solid var(--border); }
+    .role-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 1200px) { .role-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 600px) { .role-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .role-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
-    .role-pill.active {
-      background: var(--accent);
+    .role-tab:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .role-tab.on {
+      background: var(--primary);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.22);
     }
+    [data-theme="dark"] .role-tab.on { color: #1f1216; }
 
-    /* Role Showcase */
-    .role-stage {
+    .role-panel {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
       align-items: center;
-      background: var(--bg-card);
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--surface);
       border: 1px solid var(--border);
+    }
+    @media (max-width: 640px) { .role-panel { grid-template-columns: 1fr; text-align: center; } }
+
+    .role-emblem {
+      width: 68px;
+      height: 68px;
       border-radius: 18px;
-      padding: 16px;
-      animation: slideIn 0.32s ease;
-    }
-
-    @media (min-width: 600px) {
-      .role-stage {
-        grid-template-columns: 185px 1fr;
-      }
-    }
-
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateX(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    .role-visual-wrap {
-      width: 170px;
-      height: 170px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
       margin: 0 auto;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, var(--accent-soft), var(--bg-elevated));
-      border: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+    }
+
+    .sos-wrap {
       position: relative;
-    }
-
-    .role-visual-wrap svg {
-      width: 156px;
-      height: 156px;
-    }
-
-    /* Role SVG Animations */
-    .anim-float {
-      animation: gentleFloat 3.2s ease-in-out infinite;
-      transform-origin: center;
-    }
-    .anim-wave {
-      animation: gentleWave 2.4s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: bottom center;
-    }
-    .anim-pulse-item {
-      animation: softPulse 2.6s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .anim-stride {
-      animation: runStride 1.4s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    @keyframes gentleWave {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(6deg); }
-    }
-    @keyframes softPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-    @keyframes runStride {
-      0%, 100% { transform: translateX(-2px) rotate(-2deg); }
-      50% { transform: translateX(3px) rotate(2deg); }
-    }
-
-    .role-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-      margin-bottom: 6px;
-    }
-
-    .role-heading {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .role-tip {
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-    }
-
-    .role-affirmation {
-      font-size: 0.86rem;
-      font-style: italic;
-      color: var(--accent-strong);
-      font-weight: 600;
-    }
-
-    .role-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Silent SOS */
-    .sos-box {
-      text-align: center;
-      padding: 14px;
-      border-radius: 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-    }
-
-    .sos-ring-btn {
-      width: 126px;
-      height: 126px;
-      border-radius: 50%;
-      border: 4px solid var(--sos);
-      background: var(--sos-soft);
-      color: var(--sos);
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 12px auto;
-      user-select: none;
-      touch-action: none;
-      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .sos-ring-btn.holding {
-      background: var(--sos);
-      color: #fff;
-      transform: scale(1.05);
-    }
-
-    .sos-status {
-      margin-top: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      min-height: 22px;
-    }
-
-    .sub-actions {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    /* Quote & Location */
-    .quote-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-    }
-
-    .quote-text {
-      font-size: 0.92rem;
-      font-style: italic;
-      margin-bottom: 6px;
-    }
-
-    .quote-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .loc-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-    }
-
-    .loc-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    /* Tab Views */
-    .tab-panel {
-      display: none;
-    }
-    .tab-panel.active {
-      display: block;
-    }
-
-    .handbook-filters {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .rule-grid {
+      width: 184px;
+      height: 184px;
+      margin: 14px auto;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
+      place-items: center;
     }
-
-    .rule-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 13px;
+    .sos-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--sos);
+      animation: pulseRing 2.4s infinite;
+      pointer-events: none;
     }
-
-    .rule-cat {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent-strong);
-      margin-bottom: 4px;
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.65; }
+      100% { transform: scale(1.32); opacity: 0; }
     }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--bg-elevated);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 6px;
-      z-index: 35;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 700;
+    .sos-btn {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      border: 0;
+      background: radial-gradient(circle at 30% 25%, #f87171, var(--sos) 62%, var(--sos-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 12px 28px rgba(220, 38, 38, 0.35);
       cursor: pointer;
-      padding: 6px 10px;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+      z-index: 1;
+    }
+    .sos-btn small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; opacity: 0.9; margin-top: 2px; }
+    .prog { position: absolute; inset: 0; transform: rotate(-90deg); z-index: 2; pointer-events: none; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13.5px;
+      margin: 6px 0;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    .row { display: flex; gap: 10px; align-items: center; }
+    .row > * { flex: 1; }
+    .sp { justify-content: space-between; }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      padding: 10px 12px;
+      margin: 6px 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
       border-radius: 10px;
     }
+    .log-item a { color: var(--primary); font-weight: 700; text-decoration: none; margin-left: 8px; }
 
-    .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-    }
+    .laws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 24px; }
+    details.acc { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    details.acc summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ink); }
+    details.acc p { margin-top: 8px; color: var(--ink-muted); }
 
-    /* Pink Disguise Calculator Overlay */
-    .disguise-overlay {
+    .ov {
       position: fixed;
       inset: 0;
-      background: linear-gradient(160deg, #ffe4ef 0%, #ffd1e3 55%, #ffc2db 100%);
-      color: #4a102a;
-      z-index: 100;
-      display: none;
+      z-index: 30;
+      background: rgba(15, 8, 10, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+    }
+    .sh {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 520px;
+      max-height: 88dvh;
       overflow-y: auto;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+    .full { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     }
 
-    .disguise-overlay.active {
-      display: flex;
-    }
+    .radar { width: 100%; max-width: 240px; display: block; margin: 0 auto 12px; }
+    .sweep { transform-origin: 150px 150px; animation: sw 3s linear infinite; }
+    @keyframes sw { to { transform: rotate(360deg); } }
 
-    .pink-calc-shell {
-      width: 100%;
-      max-width: 370px;
-      background: #fff0f6;
-      border: 2px solid #f472b6;
-      border-radius: 26px;
-      padding: 18px;
-      box-shadow: 0 22px 48px rgba(219, 39, 119, 0.25);
-    }
+    .calc { background: var(--bg); color: var(--ink); }
+    .calc .d { font-size: 46px; text-align: right; padding: 28px 24px; font-weight: 300; overflow-x: auto; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 18px; max-width: 420px; width: 100%; margin: 0 auto; }
+    .keys button { border: 1px solid var(--border); border-radius: 14px; height: 62px; font-size: 20px; font-weight: 600; background: var(--surface); color: var(--ink); cursor: pointer; }
+    .keys .o { background: var(--primary); color: #fff; border: 0; }
+    [data-theme="dark"] .keys .o { color: #1f1216; }
 
-    .calc-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .calc-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #be185d;
-      background: #fce7f3;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #f9a8d4;
-    }
-
-    .calc-screen {
-      width: 100%;
-      background: #ffffff;
-      border: 2px solid #f9a8d4;
-      border-radius: 16px;
-      padding: 12px 14px;
-      text-align: right;
-      margin-bottom: 14px;
-      box-shadow: inset 0 2px 6px rgba(236, 72, 153, 0.1);
-    }
-
-    .calc-expr {
-      font-size: 0.78rem;
-      color: #9d174d;
-      min-height: 18px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .calc-display {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #4a102a;
-      overflow-x: auto;
-    }
-
-    .calc-keys {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .calc-key {
-      height: 52px;
-      border-radius: 14px;
-      border: 1px solid #f9a8d4;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
-    }
-
-    .calc-key:active {
-      transform: scale(0.95);
-    }
-
-    .key-num {
-      background: #ffffff;
-      color: #500724;
-    }
-
-    .key-num:hover {
-      background: #fdf2f8;
-    }
-
-    .key-op {
-      background: #fbcfe8;
-      color: #9d174d;
-    }
-
-    .key-op:hover {
-      background: #f9a8d4;
-    }
-
-    .key-eq {
-      background: #ec4899;
-      color: #ffffff;
-      border-color: #db2777;
-    }
-
-    .key-eq:hover {
-      background: #db2777;
-    }
-
-    .calc-notes {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed #f472b6;
-    }
-
-    .calc-notes textarea {
-      width: 100%;
-      min-height: 64px;
-      border-radius: 12px;
-      border: 1px solid #f9a8d4;
-      background: #fffafd;
-      color: #4a102a;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      margin-top: 6px;
-    }
+    .call { background: linear-gradient(180deg, #270b14, #0d0608); color: #fff; align-items: center; justify-content: space-between; padding: 80px 20px 60px; text-align: center; }
+    .story-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 20px; min-height: 165px; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
+  <div id="app">
+    <header>
       <div class="brand">
-        <span class="brand-title">🌸 Aura</span>
-        <span class="brand-tag">Safe • Strong • Seen</span>
-        <span class="status-pill" id="appStatus">Ready</span>
+        <div class="brand-mark" id="logoIcon"></div>
+        <div>
+          <div class="brand-title">Aura</div>
+          <div class="brand-sub">Personal Safety &amp; Empowerment Network</div>
+        </div>
       </div>
-      <div class="header-actions">
-        <button class="btn" id="themeToggle" title="Toggle Light/Dark Pink Theme">☀️</button>
-        <button class="btn" id="openDisguiseBtn">🎭 Disguise</button>
+      <div class="row" style="flex:none">
+        <span id="st" class="badge">System Ready</span>
+        <button class="btn g s" id="tb" onclick="theme()" aria-label="Toggle theme"></button>
+        <button class="btn g s" onclick="disguise()">Stealth Mode</button>
       </div>
     </header>
 
-    <!-- HOME TAB -->
-    <section class="tab-panel active" id="tab-home">
-      <div class="main-grid">
-        <div class="card">
-          <div class="section-head">
-            <h2 class="section-title">Women who do it all</h2>
-            <span class="muted" id="roleCounter">1 / 8</span>
-          </div>
-
-          <div class="role-pills" id="rolePills"></div>
-
-          <div class="role-stage" id="roleStage"></div>
-
-          <div class="role-controls">
-            <div style="display:flex; gap:8px;">
-              <button class="btn" id="prevRoleBtn">← Prev</button>
-              <button class="btn" id="nextRoleBtn">Next →</button>
-            </div>
-            <button class="btn" id="autoSlideBtn">Auto: On</button>
-          </div>
-
-          <div class="quote-box">
-            <p class="quote-text" id="quoteText"></p>
-            <div class="quote-footer">
-              <span id="quoteAuthor"></span>
-              <div style="display:flex; gap:6px;">
-                <button class="btn" id="bookmarkQuoteBtn">🔖</button>
-                <button class="btn" id="nextQuoteBtn">↗ Next Quote</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-head">
-            <h2 class="section-title">Silent SOS</h2>
-            <span class="muted">2s hold • Haptic only</span>
-          </div>
-
-          <div class="sos-box">
-            <p class="muted">Hold for 2 seconds. No sound. Only a gentle vibration.</p>
-            <button class="sos-ring-btn" id="sosHoldBtn">
-              <span>SOS</span>
-              <span style="font-size:0.72rem;" id="sosProgressLabel">HOLD 2s</span>
-            </button>
-            <div class="sos-status" id="sosStatus">Standing by</div>
-
-            <div class="sub-actions">
-              <button class="btn" id="quickAlertBtn">⚡ 2-Button Setup</button>
-              <button class="btn" id="shakeToggleBtn">📳 Shake: Off</button>
-            </div>
-          </div>
-
-          <div class="loc-box">
-            <div class="section-head" style="margin-bottom:4px;">
-              <strong>📍 Live location</strong>
-              <span class="muted" id="locAccuracy">±25m demo</span>
-            </div>
-            <div class="muted" id="locCoords">12.97160, 77.59460</div>
-            <div style="font-size:0.88rem; font-weight:600; margin-top:2px;" id="locPlace">MG Road, Bengaluru (demo)</div>
-            <div class="loc-row">
-              <button class="btn" id="updateGpsBtn">Update GPS</button>
-              <label style="font-size:0.82rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="shareTripCheck" />
-                Share live trip link
-              </label>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WALK & MAP TAB -->
-    <section class="tab-panel" id="tab-walk">
-      <div class="card">
-        <h2 class="section-title" style="margin-bottom:8px;">Walk With Me &amp; Check-In</h2>
-        <p class="muted" style="margin-bottom:14px;">Set a quick check-in timer or trigger a simulated safety call.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-          <button class="btn btn-primary" id="startWalkBtn">Start 30s Demo Timer</button>
-          <button class="btn" id="fakeCallBtn">📞 Simulated Check-In Call</button>
-          <span class="muted" id="walkTimerText">Timer idle</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- EMPOWER TAB -->
-    <section class="tab-panel" id="tab-empower">
-      <div class="card">
-        <div class="section-head">
-          <h2 class="section-title">Safety &amp; Rights Handbook</h2>
-          <span class="muted">Practical guidance</span>
-        </div>
-        <div class="handbook-filters" id="handbookFilters"></div>
-        <div class="rule-grid" id="ruleGrid"></div>
-      </div>
-    </section>
-
-    <!-- NGO HUB TAB -->
-    <section class="tab-panel" id="tab-ngo">
-      <div class="card">
-        <h2 class="section-title" style="margin-bottom:8px;">Support &amp; Helplines</h2>
-        <p class="muted" style="margin-bottom:12px;">Quick access to support channels and legal aid guidance.</p>
-        <ul style="padding-left:18px; display:grid; gap:8px; font-size:0.9rem;">
-          <li><strong>Women Helpline (India):</strong> 181 / 112 (Emergency)</li>
-          <li><strong>National Legal Services Authority (NALSA):</strong> 15100</li>
-          <li><strong>Cyber Crime Helpline:</strong> 1930</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- VAULT TAB -->
-    <section class="tab-panel" id="tab-vault">
-      <div class="card">
-        <h2 class="section-title" style="margin-bottom:8px;">Disguise PIN &amp; Notes</h2>
-        <p class="muted" style="margin-bottom:12px;">Default calculator SOS PIN is <strong>911</strong>. Enter your PIN and press <strong>=</strong> inside the pink calculator to test silent SOS.</p>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <input type="text" id="pinInput" maxlength="8" value="911" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg-card); color:var(--text); font-weight:700;" />
-          <button class="btn btn-primary" id="savePinBtn">Save PIN</button>
-          <span class="muted" id="pinSavedMsg"></span>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home">🛡️ SOS Home</button>
-    <button class="nav-btn" data-tab="walk">🗺️ Walk &amp; Map</button>
-    <button class="nav-btn" data-tab="empower">📚 Empower</button>
-    <button class="nav-btn" data-tab="ngo">🤝 NGO Hub</button>
-    <button class="nav-btn" data-tab="vault">🔐 Vault</button>
-  </nav>
-
-  <!-- PINK DISGUISE CALCULATOR -->
-  <div class="disguise-overlay" id="disguiseOverlay" aria-hidden="true">
-    <div class="pink-calc-shell">
-      <div class="calc-top">
-        <span class="calc-badge">💗 Pink Calc</span>
-        <button class="btn" id="exitDisguiseBtn" style="padding:5px 10px; font-size:0.76rem; background:#fce7f3; color:#9d174d; border-color:#f9a8d4;">Exit</button>
-      </div>
-
-      <div class="calc-screen">
-        <div class="calc-expr" id="calcExpr"></div>
-        <div class="calc-display" id="calcDisplay">0</div>
-      </div>
-
-      <div class="calc-keys" id="calcKeys">
-        <button class="calc-key key-op" data-key="C">C</button>
-        <button class="calc-key key-op" data-key="⌫">⌫</button>
-        <button class="calc-key key-op" data-key="%">%</button>
-        <button class="calc-key key-op" data-key="/">÷</button>
-
-        <button class="calc-key key-num" data-key="7">7</button>
-        <button class="calc-key key-num" data-key="8">8</button>
-        <button class="calc-key key-num" data-key="9">9</button>
-        <button class="calc-key key-op" data-key="*">×</button>
-
-        <button class="calc-key key-num" data-key="4">4</button>
-        <button class="calc-key key-num" data-key="5">5</button>
-        <button class="calc-key key-num" data-key="6">6</button>
-        <button class="calc-key key-op" data-key="-">−</button>
-
-        <button class="calc-key key-num" data-key="1">1</button>
-        <button class="calc-key key-num" data-key="2">2</button>
-        <button class="calc-key key-num" data-key="3">3</button>
-        <button class="calc-key key-op" data-key="+">+</button>
-
-        <button class="calc-key key-num" data-key="00">00</button>
-        <button class="calc-key key-num" data-key="0">0</button>
-        <button class="calc-key key-num" data-key=".">.</button>
-        <button class="calc-key key-eq" data-key="=">=</button>
-      </div>
-
-      <div class="calc-notes">
-        <label style="font-size:0.78rem; font-weight:700; color:#9d174d;">Quick Notes</label>
-        <textarea id="disguiseNotes" placeholder="Jot down notes or reminders..."></textarea>
-      </div>
+    <div class="workspace">
+      <nav id="nav"></nav>
+      <main id="v"></main>
     </div>
   </div>
 
   <script>
-    const ROLES = [
-      {
-        id: "teacher",
-        label: "Teacher",
-        badge: "📚 Educator",
-        tip: "Leaving school late? Park near the entrance, walk out with a colleague, and keep your keys in hand.",
-        affirmation: "✨ You shape futures—protect your own.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <!-- Blazer / Cardigan -->
-              <path d="M40 144 C42 106, 118 106, 120 144 Z" fill="#db2777"/>
-              <path d="M62 110 L80 132 L98 110" fill="#fbcfe8"/>
-              <!-- Head & Hair -->
-              <circle cx="80" cy="68" r="22" fill="#fed7aa"/>
-              <path d="M56 66 C56 42, 104 42, 104 66 C106 82, 100 94, 96 98 L64 98 C58 92, 56 80, 56 66 Z" fill="#4a192c"/>
-              <!-- Glasses -->
-              <rect x="65" y="63" width="12" height="9" rx="2" stroke="#831843" stroke-width="2.2"/>
-              <rect x="83" y="63" width="12" height="9" rx="2" stroke="#831843" stroke-width="2.2"/>
-              <line x1="77" y1="67" x2="83" y2="67" stroke="#831843" stroke-width="2"/>
-              <path d="M75 78 Q80 82 85 78" stroke="#9d174d" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Textbook -->
-              <g class="anim-pulse-item">
-                <rect x="96" y="106" width="32" height="24" rx="4" fill="#f472b6" stroke="#831843" stroke-width="2"/>
-                <line x1="112" y1="106" x2="112" y2="130" stroke="#831843" stroke-width="2"/>
-              </g>
-            </g>
-          </svg>
-        `
-      },
-      {
-        id: "doctor",
-        label: "Doctor",
-        badge: "🩺 Physician",
-        tip: "Night shifts end in dark car parks—ask security to escort you and share your live location.",
-        affirmation: "✨ You heal others; protecting yourself is part of the oath.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <!-- Scrubs & White Coat -->
-              <path d="M42 144 C44 106, 116 106, 118 144 Z" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
-              <path d="M64 110 L80 138 L96 110" fill="#f9a8d4"/>
-              <!-- Head & Hair -->
-              <circle cx="80" cy="68" r="22" fill="#fde68a"/>
-              <path d="M57 68 C57 43, 103 43, 103 68 L105 94 L55 94 Z" fill="#3b1325"/>
-              <circle cx="73" cy="68" r="2.2" fill="#3b1325"/>
-              <circle cx="87" cy="68" r="2.2" fill="#3b1325"/>
-              <path d="M75 78 Q80 82 85 78" stroke="#be185d" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Stethoscope -->
-              <g class="anim-pulse-item">
-                <path d="M63 112 C63 128, 97 128, 97 112" stroke="#e11d74" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="80" cy="133" r="6" fill="#ec4899"/>
-              </g>
-            </g>
-          </svg>
-        `
-      },
-      {
-        id: "chef",
-        label: "Chef & Cook",
-        badge: "🍳 Culinary",
-        tip: "Kitchens close late: tell someone when you leave and skip shortcuts through empty lanes after service.",
-        affirmation: "✨ You feed the world. Take care of the cook.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <!-- Double-breasted Chef Jacket -->
-              <path d="M42 144 C44 108, 116 108, 118 144 Z" fill="#fff1f7" stroke="#ec4899" stroke-width="2"/>
-              <circle cx="74" cy="122" r="2.5" fill="#ec4899"/>
-              <circle cx="74" cy="133" r="2.5" fill="#ec4899"/>
-              <!-- Face & Hair -->
-              <circle cx="80" cy="74" r="20" fill="#fed7aa"/>
-              <path d="M60 72 C60 60, 100 60, 100 72" stroke="#4a192c" stroke-width="5"/>
-              <circle cx="73" cy="74" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="74" r="2" fill="#3b1325"/>
-              <path d="M75 82 Q80 86 85 82" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Chef Hat -->
-              <g class="anim-wave">
-                <path d="M58 55 C48 40, 66 24, 80 30 C94 24, 112 40, 102 55 Z" fill="#ffffff" stroke="#f472b6" stroke-width="2.2"/>
-                <rect x="62" y="52" width="36" height="9" rx="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.8"/>
-              </g>
-            </g>
-          </svg>
-        `
-      },
-      {
-        id: "mother",
-        label: "Mother",
-        badge: "👶 Caregiver",
-        tip: "Teach your kids a family code word and keep a trusted-contact list on every phone at home.",
-        affirmation: "✨ Strength is the quietest kind of love.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <path d="M40 144 C42 106, 118 106, 120 144 Z" fill="#f9a8d4"/>
-              <circle cx="74" cy="66" r="20" fill="#fed7aa"/>
-              <path d="M54 64 C54 42, 94 42, 94 64 C96 80, 92 92, 86 96 L60 96 C54 90, 54 78, 54 64 Z" fill="#500724"/>
-              <circle cx="68" cy="66" r="2" fill="#3b1325"/>
-              <circle cx="80" cy="66" r="2" fill="#3b1325"/>
-              <path d="M70 75 Q74 79 78 75" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Cradled Little One -->
-              <g class="anim-pulse-item">
-                <circle cx="103" cy="108" r="13" fill="#fde68a" stroke="#ec4899" stroke-width="2"/>
-                <ellipse cx="98" cy="128" rx="22" ry="12" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
-              </g>
-            </g>
-          </svg>
-        `
-      },
-      {
-        id: "engineer",
-        label: "Engineer",
-        badge: "⚙️ Builder",
-        tip: "After a late deploy or site visit, book cabs through the app and share your live trip.",
-        affirmation: "✨ You build the future. Build your boundaries too.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <path d="M42 144 C44 108, 116 108, 118 144 Z" fill="#be185d"/>
-              <circle cx="80" cy="70" r="20" fill="#fed7aa"/>
-              <path d="M60 72 L60 96 L100 96 L100 72" stroke="#4a192c" stroke-width="4" fill="none"/>
-              <circle cx="73" cy="71" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="71" r="2" fill="#3b1325"/>
-              <path d="M75 80 Q80 84 85 80" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Hard Hat -->
-              <g class="anim-wave">
-                <path d="M56 56 C56 38, 104 38, 104 56 Z" fill="#f472b6" stroke="#831843" stroke-width="2"/>
-                <rect x="50" y="54" width="60" height="6" rx="3" fill="#fbcfe8" stroke="#831843" stroke-width="2"/>
-              </g>
-            </g>
-          </svg>
-        `
-      },
-      {
-        id: "entrepreneur",
-        label: "Entrepreneur",
-        badge: "💼 Founder",
-        tip: "Meeting new clients? Choose public venues and share the plan with a trusted contact first.",
-        affirmation: "✨ Build boldly. Check in loudly.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <path d="M40 144 C42 106, 118 106, 120 144 Z" fill="#9d174d"/>
-              <path d="M66 110 L80 128 L94 110" fill="#fce7f3"/>
-              <circle cx="80" cy="68" r="21" fill="#fde68a"/>
-              <path d="M58 66 C58 43, 102 43, 102 66 L104 92 L56 92 Z" fill="#3b1325"/>
-              <circle cx="73" cy="68" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="68" r="2" fill="#3b1325"/>
-              <path d="M75 78 Q80 82 85 78" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Briefcase -->
-              <g class="anim-pulse-item">
-                <rect x="96" y="114" width="28" height="20" rx="4" fill="#f472b6" stroke="#500724" stroke-width="2"/>
-                <path d="M105 114 V109 H115 V114" stroke="#500724" stroke-width="2"/>
-              </g>
-            </g>
-          </svg>
-        `
-      },
-      {
-        id: "athlete",
-        label: "Athlete",
-        badge: "🏃‍♀️ Runner",
-        tip: "Vary your running route and keep one earbud out so you hear the world around you.",
-        affirmation: "✨ Strong legs, sharper instincts.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-stride">
-              <path d="M44 144 C46 110, 114 110, 116 144 Z" fill="#ec4899"/>
-              <circle cx="80" cy="66" r="20" fill="#fed7aa"/>
-              <!-- Ponytail -->
-              <path d="M98 60 C116 54, 120 72, 104 78" stroke="#500724" stroke-width="6" stroke-linecap="round"/>
-              <path d="M60 64 C60 44, 100 44, 100 64 Z" fill="#500724"/>
-              <rect x="60" y="54" width="40" height="6" rx="3" fill="#fbcfe8"/>
-              <circle cx="73" cy="66" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="66" r="2" fill="#3b1325"/>
-              <path d="M75 76 Q80 80 85 76" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-            </g>
-          </svg>
-        `
-      },
-      {
-        id: "student",
-        label: "Student",
-        badge: "🎓 Scholar",
-        tip: "Walk in groups after dark and keep campus security on speed-dial.",
-        affirmation: "✨ Your voice belongs in every room.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <path d="M42 144 C44 108, 116 108, 118 144 Z" fill="#f472b6"/>
-              <circle cx="80" cy="72" r="20" fill="#fed7aa"/>
-              <path d="M60 70 C60 54, 100 54, 100 70 L102 96 L58 96 Z" fill="#4a192c"/>
-              <circle cx="73" cy="72" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="72" r="2" fill="#3b1325"/>
-              <path d="M75 81 Q80 85 85 81" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Graduation Cap -->
-              <g class="anim-wave">
-                <polygon points="80,28 112,42 80,56 48,42" fill="#be185d" stroke="#500724" stroke-width="2"/>
-                <path d="M106 45 V62" stroke="#fbcfe8" stroke-width="2.5" stroke-linecap="round"/>
-              </g>
-            </g>
-          </svg>
-        `
+    const $ = s => document.querySelector(s);
+    const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const ls = {
+      get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+      set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+    };
+
+    /* IndexedDB for Persistent Audio Recordings */
+    const vaultDB = (() => {
+      let dbPromise = null;
+      function open() {
+        if (!("indexedDB" in window)) return Promise.resolve(null);
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise(resolve => {
+          const req = indexedDB.open("AuraVaultDB", 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains("clips")) {
+              db.createObjectStore("clips", { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+        return dbPromise;
       }
+      async function saveClip(id, blob) {
+        const db = await open();
+        if (!db) return;
+        return new Promise(resolve => {
+          const tx = db.transaction("clips", "readwrite");
+          tx.objectStore("clips").put({ id, blob });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      }
+      async function getClipUrl(id) {
+        const db = await open();
+        if (!db) return null;
+        return new Promise(resolve => {
+          const tx = db.transaction("clips", "readonly");
+          const req = tx.objectStore("clips").get(id);
+          req.onsuccess = () => resolve(req.result && req.result.blob ? URL.createObjectURL(req.result.blob) : null);
+          req.onerror = () => resolve(null);
+        });
+      }
+      return { saveClip, getClipUrl };
+    })();
+
+    const ICONS = {
+      shield: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      map: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+      book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+      users: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      pin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+      phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+      battery: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg>',
+      sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>',
+      moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      ext: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      teacher: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      doctor: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>',
+      chef: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>',
+      mother: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      engineer: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      founder: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+      athlete: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      student: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+    };
+
+    $("#logoIcon").innerHTML = ICONS.shield;
+
+    const TABS = [
+      ["shield", "Command Center"],
+      ["map", "Walk & Safe Map"],
+      ["book", "Rights & Guides"],
+      ["users", "NGO Network"],
+      ["lock", "Evidence Vault"]
+    ];
+
+    let tab = 0;
+    let S = {
+      active: false,
+      loc: { lat: 12.9716, lng: 77.5946, acc: 25, demo: true, addr: "MG Road, Bengaluru (Demo Coordinates)" },
+      batt: 80,
+      log: [],
+      sosTimers: [],
+      trip: null,
+      role: 0,
+      qi: 0,
+      cat: "All",
+      lc: "All",
+      story: 0,
+      pg: 0,
+      mapProvider: "google"
+    };
+
+    let C = ls.get("contacts", [
+      { n: "Mom", p: "+919800000001" },
+      { n: "Priya (Sister)", p: "+919800000002" },
+      { n: "Roommate Ananya", p: "+919800000003" }
+    ]);
+    let VAULT = ls.get("vault", []);
+    let PIN = ls.get("pin", "911");
+
+    const ROLES = [
+      { name: "Teacher", icon: "teacher", tag: "Educator & Mentor", tip: "Leaving campus after evening classes? Park near well-lit main entrances, walk out with colleagues, and keep keys ready before reaching your vehicle.", quote: "You shape tomorrow’s leaders—protect your own journey today." },
+      { name: "Doctor", icon: "doctor", tag: "Healthcare & Night Shifts", tip: "Hospital night shifts often end in quiet parking structures. Request a security escort to your vehicle and share your live trip link before starting your drive.", quote: "You dedicate your life to healing others; safeguarding yourself is part of the oath." },
+      { name: "Chef & Cook", icon: "chef", tag: "Hospitality & Late Service", tip: "Commercial kitchens close late—notify a trusted contact when your shift ends and stick to main roads instead of unlit service lanes.", quote: "Your craft sustains communities. Make sure you get home safely every night." },
+      { name: "Mother", icon: "mother", tag: "Family & Caregiver", tip: "Establish a confidential family code word for emergencies and keep verified local helpline numbers pinned on every household device.", quote: "Strength is the quietest, most enduring form of love." },
+      { name: "Engineer", icon: "engineer", tag: "Tech & Field Operations", tip: "Heading back after a late deployment or site inspection? Verify cab license plates and driver IDs, and keep live trip sharing active.", quote: "You architect resilient systems—build strong personal boundaries too." },
+      { name: "Entrepreneur", icon: "founder", tag: "Founder & Executive", tip: "Scheduling first-time client or investor meetings? Choose reputable public venues and share your calendar itinerary with an associate.", quote: "Build boldly. Check in consistently." },
+      { name: "Athlete", icon: "athlete", tag: "Training & Outdoors", tip: "Vary your morning or evening running routes regularly and use bone-conduction audio or a single earbud to stay aware of your surroundings.", quote: "Conditioned endurance, sharper situational awareness." },
+      { name: "Student", icon: "student", tag: "University & Commute", tip: "Travel in pairs during late library exits and save campus security and local women’s helpline numbers on speed dial.", quote: "Your voice and ambition belong in every room." }
     ];
 
     const QUOTES = [
-      { text: "“Never ever underestimate the power of a woman.”", author: "— Sudha Murty" },
-      { text: "“Still I rise.”", author: "— Maya Angelou" },
-      { text: "“Trust your instincts; they usually know before your head catches up.”", author: "— Aura Safety Guide" }
+      ["The sky is not the limit; it is only the beginning.", "Kalpana Chawla"],
+      ["Women belong in all places where decisions are being made.", "Ruth Bader Ginsburg"],
+      ["One child, one teacher, one book, one pen can change the world.", "Malala Yousafzai"],
+      ["Never ever underestimate the power of a woman.", "Sudha Murty"],
+      ["Dare to dream, and dare to do.", "Kiran Bedi"]
     ];
 
-    const RULES = [
-      { cat: "Travel", title: "Share Live Trip Details", body: "Send your cab or transit route and expected arrival time to a trusted contact before heading out." },
-      { cat: "Night Safety", title: "Well-Lit Routes & Groups", body: "Prefer busy streets, open shops, or group walks after dark rather than quiet shortcuts." },
-      { cat: "Rights", title: "Zero-FIR & Free Legal Aid", body: "You can report an incident at any police station, and NALSA (15100) provides free legal guidance." },
-      { cat: "Digital", title: "Check Location Permissions", body: "Keep location sharing on only with trusted contacts and review app permissions regularly." }
+    const VENUES = [
+      ["City Govt Hospital Emergency Desk", "Medical", 0.8, "Emergency desk notified"],
+      ["Indiranagar Police Outpost", "Police", 0.5, "Dispatch acknowledged"],
+      ["Central Mall Security Control", "Safe Zone", 1.2, "Security alert received"],
+      ["Apollo 24/7 Pharmacy", "Safe Haven", 0.6, "24/7 staff alerted"],
+      ["Metro Station Help Desk", "Transit", 1.6, "Station control notified"]
     ];
 
-    // State
-    let roleIdx = 0;
-    let quoteIdx = 0;
-    let autoSlide = true;
-    let slideTimer = null;
-    let sosPin = localStorage.getItem("aura_sos_pin") || "911";
+    const LAWS = [
+      ["Zero FIR Mandate", "You have the legal right to file an FIR at ANY police station regardless of jurisdiction. They must register it immediately and transfer it to the appropriate station.", "Rights"],
+      ["POSH Act (Workplace Protection)", "Every organization with 10+ employees must maintain an Internal Committee (IC). Complaints can be filed within 3 months with interim workplace protections.", "Rights"],
+      ["Domestic Violence Act", "Protects against physical, emotional, verbal, sexual, and economic abuse. Provides access to protection orders, residence rights, and legal aid via Helpline 181.", "Rights"],
+      ["Sunset-to-Sunrise Arrest Rule", "Under Indian law, women generally cannot be arrested after sunset and before sunrise without a Magistrate's prior written permission and a female officer present.", "Rights"],
+      ["Your Rights During Police Questioning", "Police cannot compel women to visit a station solely for questioning; statements must be recorded at your residence in the presence of a female constable and family member.", "Rights"],
+      ["Free Legal Aid (NALSA 15100)", "Every woman is entitled to free legal representation through the District Legal Services Authority. Dial 15100 for immediate legal counsel.", "Rights"],
+      ["National Emergency Helplines", "All-in-One Emergency: 112 • Women Helpline: 181 • Cyber Crime: 1930 • Childline: 1098 • iCall Psychosocial Support: 9152987821.", "Rights"],
+      ["Cab & Ride-Hailing Verification", "Verify vehicle registration number and driver photo before boarding, share your live trip link, sit behind the driver, and keep child-lock disabled.", "Travel"],
+      ["Public Transit Safety", "Use designated women’s coaches, sit near the conductor or guard, and call out harassment firmly and loudly to alert fellow commuters.", "Travel"],
+      ["Walking Alone After Dark", "Stay on well-lit arterial roads, keep your phone charged and accessible, maintain situational awareness, and step into an open storefront if followed.", "Travel"],
+      ["Residential & Delivery Security", "Use door chains and peepholes, verify delivery or maintenance personnel via intercom/app before opening, and keep emergency numbers accessible.", "Home"],
+      ["Cyber-Stalking & Digital Hygiene", "Preserve unedited screenshots, enable two-factor authentication, disable photo geotagging, and file complaints at cybercrime.gov.in or call 1930.", "Online"],
+      ["First-Time Meeting Protocol", "Meet in busy public locations, arrange your own independent transport, keep beverages in sight, and inform a trusted contact of your schedule.", "Online"],
+      ["De-escalation & Self-Defense Basics", "Prioritize escape over confrontation. Target vulnerable areas (eyes, nose, throat, groin, knees) using palm-heel strikes and shout 'Fire!' to draw attention.", "Self-defense"],
+      ["Situational Awareness & Code Words", "Trust your instincts immediately without feeling obligated to explain. Establish a pre-agreed text code word with family that triggers an immediate call or pickup.", "Self-defense"],
+      ["Everyday Preparedness Kit", "Carry a charged power bank, personal safety alarm/whistle, compact flashlight, permitted pepper spray, and a physical card with emergency contacts.", "Self-defense"]
+    ];
 
-    // Theme
-    const savedTheme = localStorage.getItem("aura_theme");
-    if (savedTheme === "dark") {
-      document.body.classList.add("dark-theme");
-      document.getElementById("themeToggle").textContent = "🌙";
+    const STORIES = [
+      ["The Tuesday Evening Walk", "Situational Awareness", [
+        "Meera noticed footsteps matching her pace for three consecutive blocks on her walk back from the metro station.",
+        "Instead of rushing down a quiet side street, she crossed to a brightly lit pharmacy, stepped inside, and observed the street reflection.",
+        "The person moved on. Meera booked a verified cab from inside the store and noted: 'Awareness is always the first line of defense.'"
+      ]],
+      ["Kiran Bedi: Leading From the Front", "Trailblazers", [
+        "In 1972, Kiran Bedi broke barriers to become India’s first woman Indian Police Service (IPS) officer.",
+        "Across decades of public service, she modernized traffic management and prison reform, proving authority and empathy strengthen one another.",
+        "Her guiding principle remains clear: courage is built through daily, decisive action."
+      ]],
+      ["Speaking Up in Room 12", "Workplace Rights", [
+        "When a senior colleague repeatedly made inappropriate remarks during team meetings, Anika documented dates, exact quotes, and witnesses.",
+        "She formally approached her company’s Internal Committee under the POSH framework with clear documentation.",
+        "Three teammates corroborated her account. Structured action transformed the workplace culture for everyone."
+      ]]
+    ];
+
+    const NGO = [
+      ["Shakti Shelter Home", "Emergency Shelter", "24/7 confidential safe housing, medical aid & crisis support"],
+      ["Nyaya Legal Aid Cell", "Legal Aid", "Pro-bono legal representation for Zero FIR, DV & POSH cases"],
+      ["Udaan Skills Collective", "Skill & Career Growth", "Digital literacy, financial independence & vocational fellowships"],
+      ["Manas Counselling Circle", "Counseling", "Trauma-informed, confidential therapy with licensed psychologists"],
+      ["SafeCity Sakhi Network", "Emergency Shelter", "Rapid-response community volunteers & safe transit escorts"],
+      ["Pragati Career Mentors", "Skill & Career Growth", "1:1 executive and tech mentorship for returning professionals"]
+    ];
+
+    function theme() {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      ls.set("theme", next);
+      $("#tb").innerHTML = next === "dark" ? ICONS.sun : ICONS.moon;
     }
 
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      const isDark = document.body.classList.toggle("dark-theme");
-      localStorage.setItem("aura_theme", isDark ? "dark" : "light");
-      document.getElementById("themeToggle").textContent = isDark ? "🌙" : "☀️";
-    });
+    (function initTheme() {
+      const saved = ls.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = saved;
+      $("#tb").innerHTML = saved === "dark" ? ICONS.sun : ICONS.moon;
+    })();
 
-    // Role Carousel
-    function renderRoles() {
-      const pillsEl = document.getElementById("rolePills");
-      const stageEl = document.getElementById("roleStage");
-      const counterEl = document.getElementById("roleCounter");
+    function toast(t) {
+      const e = document.createElement("div");
+      e.className = "toast";
+      e.textContent = t;
+      $("#app").append(e);
+      setTimeout(() => e.remove(), 2400);
+    }
 
-      pillsEl.innerHTML = ROLES.map((r, i) =>
-        `<button class="role-pill ${i === roleIdx ? "active" : ""}" data-role="${i}">${r.label}</button>`
-      ).join("");
+    function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch {} }
 
-      const current = ROLES[roleIdx];
-      counterEl.textContent = `${roleIdx + 1} / ${ROLES.length}`;
+    function modal(h) {
+      const o = document.createElement("div");
+      o.className = "ov";
+      o.innerHTML = `<div class="sh">${h}<button class="btn g" style="width:100%;margin-top:14px" onclick="this.closest('.ov').remove()">Close</button></div>`;
+      o.onclick = e => { if (e.target === o) o.remove(); };
+      $("#app").append(o);
+      return o;
+    }
 
-      stageEl.innerHTML = `
-        <div class="role-visual-wrap">${current.svg}</div>
-        <div>
-          <span class="role-badge">${current.badge}</span>
-          <h3 class="role-heading">${current.label}</h3>
-          <p class="role-tip">${current.tip}</p>
-          <p class="role-affirmation">${current.affirmation}</p>
+    function renderNav() {
+      $("#nav").innerHTML = TABS.map((t, i) => `
+        <button class="${i === tab ? "on" : ""}" onclick="go(${i})">
+          ${ICONS[t[0]]}
+          <span>${t[1]}</span>
+        </button>
+      `).join("");
+    }
+
+    function go(i) {
+      tab = i;
+      renderNav();
+      render();
+    }
+
+    function roleShowcase() {
+      const r = ROLES[S.role];
+      return `
+        <section class="card col-12 role-hero">
+          <div class="card-header">
+            <div>
+              <div class="card-title">${ICONS.users} Women Who Do It All</div>
+              <p class="mut" style="margin-top:2px">Tailored safety intelligence and daily affirmations across every profession and walk of life.</p>
+            </div>
+            <span class="badge">${S.role + 1} of ${ROLES.length} Roles</span>
+          </div>
+          <div class="role-grid">
+            ${ROLES.map((item, i) => `
+              <button class="role-tab ${i === S.role ? "on" : ""}" onclick="selectRole(${i})">
+                ${ICONS[item.icon]}
+                <span>${esc(item.name)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="role-panel" id="rolePanel">
+            <div class="role-emblem">${ICONS[r.icon]}</div>
+            <div>
+              <div class="row sp" style="margin-bottom:6px;flex-wrap:wrap">
+                <h3 style="font-size:17px">${esc(r.name)}</h3>
+                <span class="badge">${esc(r.tag)}</span>
+              </div>
+              <p style="margin-bottom:8px"><strong>Safety Protocol:</strong> ${esc(r.tip)}</p>
+              <p style="color:var(--primary);font-weight:700;font-size:13.5px">“${esc(r.quote)}”</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function selectRole(i) {
+      S.role = i;
+      render();
+    }
+
+    function quoteCard() {
+      const [q, a] = QUOTES[S.qi];
+      return `
+        <div class="card col-6">
+          <div class="card-header">
+            <div class="card-title">${ICONS.book} Leadership &amp; Inspiration</div>
+            <div style="display:flex;gap:6px">
+              <button class="btn g s" onclick="bm()">Save</button>
+              <button class="btn g s" onclick="shq()">Share</button>
+            </div>
+          </div>
+          <p id="qt" style="font-style:italic;font-size:15px;margin-bottom:8px">“${esc(q)}”</p>
+          <p class="mut" id="qa">— ${esc(a)}</p>
         </div>
       `;
-      stageEl.style.animation = "none";
-      void stageEl.offsetWidth;
-      stageEl.style.animation = "slideIn 0.32s ease";
-
-      pillsEl.querySelectorAll(".role-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          roleIdx = Number(btn.dataset.role);
-          renderRoles();
-        });
-      });
     }
 
-    function startAutoSlide() {
-      clearInterval(slideTimer);
-      if (autoSlide) {
-        slideTimer = setInterval(() => {
-          roleIdx = (roleIdx + 1) % ROLES.length;
-          renderRoles();
-        }, 4200);
+    function bm() {
+      const b = ls.get("bm", []);
+      b.push(QUOTES[S.qi]);
+      ls.set("bm", b);
+      toast("Quote saved to bookmarks");
+    }
+
+    function shq() {
+      const t = `“${QUOTES[S.qi][0]}” — ${QUOTES[S.qi][1]}`;
+      navigator.share ? navigator.share({ text: t }).catch(() => {}) : (navigator.clipboard && navigator.clipboard.writeText(t), toast("Quote copied to clipboard"));
+    }
+
+    setInterval(() => {
+      S.qi = (S.qi + 1) % QUOTES.length;
+      const qe = $("#qt"), ae = $("#qa");
+      if (qe && ae) {
+        qe.textContent = `“${QUOTES[S.qi][0]}”`;
+        ae.textContent = `— ${QUOTES[S.qi][1]}`;
       }
+    }, 8000);
+
+    function render() {
+      const v = $("#v");
+      v.scrollTop = 0;
+      [home, walk, empower, ngo, vault][tab](v);
     }
 
-    document.getElementById("prevRoleBtn").addEventListener("click", () => {
-      roleIdx = (roleIdx - 1 + ROLES.length) % ROLES.length;
-      renderRoles();
-    });
-
-    document.getElementById("nextRoleBtn").addEventListener("click", () => {
-      roleIdx = (roleIdx + 1) % ROLES.length;
-      renderRoles();
-    });
-
-    document.getElementById("autoSlideBtn").addEventListener("click", (e) => {
-      autoSlide = !autoSlide;
-      e.target.textContent = `Auto: ${autoSlide ? "On" : "Off"}`;
-      startAutoSlide();
-    });
-
-    // Quotes
-    function renderQuote() {
-      document.getElementById("quoteText").textContent = QUOTES[quoteIdx].text;
-      document.getElementById("quoteAuthor").textContent = QUOTES[quoteIdx].author;
-    }
-
-    document.getElementById("nextQuoteBtn").addEventListener("click", () => {
-      quoteIdx = (quoteIdx + 1) % QUOTES.length;
-      renderQuote();
-    });
-
-    document.getElementById("bookmarkQuoteBtn").addEventListener("click", () => {
-      document.getElementById("sosStatus").textContent = "Quote bookmarked for quick inspiration.";
-    });
-
-    // Silent SOS Trigger
-    function triggerSilentSOS(source = "Silent Hold") {
-      if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
-      document.getElementById("appStatus").textContent = "SOS Active";
-      document.getElementById("sosStatus").textContent = `Silent SOS sent (${source}) • Location attached: 12.97160, 77.59460`;
-    }
-
-    const sosBtn = document.getElementById("sosHoldBtn");
-    const sosLabel = document.getElementById("sosProgressLabel");
-    let holdStart = null;
-    let holdRaf = null;
-
-    function startHold(e) {
-      e.preventDefault();
-      holdStart = performance.now();
-      sosBtn.classList.add("holding");
-
-      const tick = (now) => {
-        const elapsed = now - holdStart;
-        const pct = Math.min(100, Math.round((elapsed / 2000) * 100));
-        sosLabel.textContent = `${pct}%`;
-        if (elapsed >= 2000) {
-          cancelHold(false);
-          triggerSilentSOS("2s Hold");
-          return;
-        }
-        holdRaf = requestAnimationFrame(tick);
-      };
-      holdRaf = requestAnimationFrame(tick);
-    }
-
-    function cancelHold(resetLabel = true) {
-      cancelAnimationFrame(holdRaf);
-      sosBtn.classList.remove("holding");
-      if (resetLabel) sosLabel.textContent = "HOLD 2s";
-    }
-
-    sosBtn.addEventListener("pointerdown", startHold);
-    window.addEventListener("pointerup", () => cancelHold(true));
-    window.addEventListener("pointercancel", () => cancelHold(true));
-
-    // Tabs
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-      });
-    });
-
-    // Handbook
-    function renderRules() {
-      const cats = ["All", ...new Set(RULES.map((r) => r.cat))];
-      const filtersEl = document.getElementById("handbookFilters");
-      const gridEl = document.getElementById("ruleGrid");
-      let activeCat = "All";
-
-      function draw() {
-        filtersEl.innerHTML = cats.map((c) =>
-          `<button class="role-pill ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
-        ).join("");
-
-        const list = activeCat === "All" ? RULES : RULES.filter((r) => r.cat === activeCat);
-        gridEl.innerHTML = list.map((item) => `
-          <div class="rule-card">
-            <div class="rule-cat">${item.cat}</div>
-            <div style="font-weight:700; margin-bottom:4px;">${item.title}</div>
-            <p class="muted">${item.body}</p>
+    /* TAB 1: COMMAND CENTER */
+    function home(v) {
+      const p = S.active;
+      v.innerHTML =
+        roleShowcase() +
+        `<div class="card col-6" style="text-align:center">
+          <div class="card-header" style="text-align:left">
+            <div class="card-title">${ICONS.shield} Silent SOS Trigger</div>
+            <span class="badge">Zero-Audio Alert</span>
           </div>
-        `).join("");
+          <p class="mut">Press and hold for 2 seconds to silently dispatch GPS coordinates, start audio capture, and alert trusted contacts.</p>
+          <div class="sos-wrap">
+            <svg class="prog" width="184" height="184" viewBox="0 0 184 184">
+              <circle id="pr" cx="92" cy="92" r="84" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="528"/>
+            </svg>
+            <button class="sos-btn" id="sb">${p ? "ACTIVE" : "SOS"}<small>${p ? "ALERT DISPATCHED" : "HOLD 2 SEC"}</small></button>
+          </div>
+          <div class="row">
+            <button class="btn g s" onclick="shortcut()">Quick-Launch URL</button>
+            <button class="btn g s" onclick="shakeToggle()">Shake Trigger: <strong id="sk">${window._sk ? "On" : "Off"}</strong></button>
+          </div>
+        </div>
 
-        filtersEl.querySelectorAll(".role-pill").forEach((b) => {
-          b.addEventListener("click", () => {
-            activeCat = b.dataset.cat;
-            draw();
-          });
-        });
-      }
-      draw();
+        <div class="card col-6">
+          <div class="card-header">
+            <div class="card-title">${ICONS.pin} Live GPS Telemetry</div>
+            <button class="btn s" onclick="track()">Refresh GPS</button>
+          </div>
+          <div id="loc"></div>
+          <div class="row" style="margin-top:14px;flex-wrap:wrap">
+            <a id="gmapLink" class="btn g s" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${S.loc.lat},${S.loc.lng}">Open in Google Maps ${ICONS.ext}</a>
+            <button type="button" class="btn g s" onclick="shareTripLink()">Share Trip Link</button>
+          </div>
+        </div>` +
+        (p ? `<div class="col-12" id="res">${resHtml()}</div>` : `<div class="col-12" id="res" style="display:none"></div>`) +
+        quoteCard() +
+        `<div class="card col-6">
+          <div class="card-header">
+            <div class="card-title">${ICONS.phone} Rapid Emergency Helplines (India)</div>
+            <span class="badge">24/7 Toll-Free</span>
+          </div>
+          <div class="log-item"><span><strong>112</strong> — National Emergency Response</span><a href="tel:112">Call Now</a></div>
+          <div class="log-item"><span><strong>181</strong> — Women Helpline (24x7)</span><a href="tel:181">Call Now</a></div>
+          <div class="log-item"><span><strong>1930</strong> — National Cyber Crime Reporting</span><a href="tel:1930">Call Now</a></div>
+        </div>`;
+
+      pbind();
+      locUI();
     }
 
-    // Pink Disguise Calculator Logic
-    const disguiseOverlay = document.getElementById("disguiseOverlay");
-    const calcDisplay = document.getElementById("calcDisplay");
-    const calcExpr = document.getElementById("calcExpr");
-    let currentInput = "0";
-    let expression = "";
-
-    document.getElementById("openDisguiseBtn").addEventListener("click", () => {
-      disguiseOverlay.classList.add("active");
-      disguiseOverlay.setAttribute("aria-hidden", "false");
-    });
-
-    document.getElementById("exitDisguiseBtn").addEventListener("click", () => {
-      disguiseOverlay.classList.remove("active");
-      disguiseOverlay.setAttribute("aria-hidden", "true");
-    });
-
-    function updateCalcScreen() {
-      calcDisplay.textContent = currentInput;
-      calcExpr.textContent = expression;
+    function shareTripLink() {
+      const url = `https://www.google.com/maps?q=${S.loc.lat},${S.loc.lng}`;
+      const text = `My current location (${S.loc.addr}): ${url}`;
+      if (navigator.share) {
+        navigator.share({ title: "Aura Live Location", text, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => toast("Trip link copied to clipboard")).catch(() => toast(url));
+      } else {
+        toast(url);
+      }
     }
 
-    document.getElementById("calcKeys").addEventListener("click", (e) => {
-      const btn = e.target.closest(".calc-key");
-      if (!btn) return;
-      const key = btn.dataset.key;
+    function locUI() {
+      const e = $("#loc");
+      if (!e) return;
+      const l = S.loc;
+      e.innerHTML = `
+        <p style="font-size:16px;font-weight:700;margin-bottom:4px">
+          ${l.lat.toFixed(5)}, ${l.lng.toFixed(5)}
+          <span class="badge" style="margin-left:6px">±${Math.round(l.acc)}m ${l.demo ? "Demo" : "Live GPS"}</span>
+        </p>
+        <p class="mut">${esc(l.addr)}</p>
+      `;
+      const gl = $("#gmapLink");
+      if (gl) gl.href = `https://www.google.com/maps?q=${l.lat},${l.lng}`;
+      const res = $("#res");
+      if (res && S.active) res.innerHTML = resHtml();
+    }
 
-      if (key === "C") {
-        currentInput = "0";
-        expression = "";
-        updateCalcScreen();
-        return;
+    function getLoc() {
+      return new Promise(r => {
+        if (!navigator.geolocation) return r(S.loc);
+        navigator.geolocation.getCurrentPosition(async p => {
+          S.loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, demo: false, addr: "Resolving street address..." };
+          locUI();
+          try {
+            const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${S.loc.lat}&lon=${S.loc.lng}`)).json();
+            S.loc.addr = j.display_name || "Coordinates locked";
+          } catch {
+            S.loc.addr = "Coordinates locked (offline)";
+          }
+          locUI();
+          r(S.loc);
+        }, () => r(S.loc), { timeout: 5000, enableHighAccuracy: true });
+      });
+    }
+
+    async function track() {
+      toast("Acquiring satellite GPS...");
+      await getLoc();
+      if (tab === 1) walk($("#v"));
+      toast(S.loc.demo ? "Using demo coordinates (enable location permission for live GPS)" : "Live GPS coordinates updated");
+    }
+
+    function pbind() {
+      const b = $("#sb");
+      if (!b) return;
+      let t, s, holding = false;
+      const pr = $("#pr");
+      const st = () => {
+        if (holding) return;
+        holding = true;
+        s = performance.now();
+        (function f() {
+          if (!holding) return;
+          const x = Math.min((performance.now() - s) / 2000, 1);
+          pr.style.strokeDashoffset = 528 * (1 - x);
+          if (x >= 1) {
+            holding = false;
+            pr.style.strokeDashoffset = 528;
+            vib([200, 100, 200]);
+            sos("SOS Button");
+            return;
+          }
+          t = requestAnimationFrame(f);
+        })();
+      };
+      const en = () => {
+        holding = false;
+        cancelAnimationFrame(t);
+        if (pr) pr.style.strokeDashoffset = 528;
+      };
+      b.onpointerdown = e => { e.preventDefault(); st(); };
+      b.onpointerup = en;
+      b.onpointercancel = en;
+    }
+
+    function stat() {
+      const e = $("#st");
+      e.textContent = S.active ? "SOS Active" : "System Ready";
+      e.className = "badge" + (S.active ? " al" : "");
+    }
+
+    function msg() {
+      const l = S.loc;
+      return `EMERGENCY SOS (Aura): I need immediate assistance. Live location: https://www.google.com/maps?q=${l.lat},${l.lng} (${l.addr}) • Time: ${new Date().toLocaleString()} • Battery: ${S.batt}%`;
+    }
+
+    function clearSosTimers() {
+      while (S.sosTimers.length) clearTimeout(S.sosTimers.pop());
+    }
+
+    async function sos(src) {
+      if (S.active) return;
+      clearSosTimers();
+      S.active = true;
+      S.log = [];
+      stat();
+      vib([200, 100, 200]);
+      const L = m => S.log.push(`${new Date().toLocaleTimeString()} — ${m}`);
+      L(`Silent SOS triggered via ${src}`);
+      if (tab === 0 && !$("#dg")) home($("#v"));
+      await getLoc();
+      L(`GPS locked: ${S.loc.lat.toFixed(4)}, ${S.loc.lng.toFixed(4)}`);
+      await rec();
+      C.forEach(c => L(`Alert packet prepared for ${c.n}`));
+      L("Nearby safe-haven radar broadcast initiated (2 km radius)");
+      if (tab === 0 && !$("#dg")) home($("#v"));
+      VENUES.forEach((x, i) => {
+        const id = setTimeout(() => {
+          const e = document.getElementById("v" + i);
+          if (e) e.innerHTML = `<strong style="color:var(--primary)">Confirmed (Demo):</strong> ${esc(x[3])}`;
+        }, 900 * (i + 1));
+        S.sosTimers.push(id);
+      });
+    }
+
+    function resHtml() {
+      const m = encodeURIComponent(msg());
+      return `
+        <div class="card" style="border:2px solid var(--sos)">
+          <div class="card-header">
+            <div class="card-title" style="color:var(--sos)">${ICONS.shield} Emergency SOS Dispatch Active</div>
+            <button class="btn g s" onclick="cancelSos()">Mark Safe &amp; Cancel</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start">
+            <div>
+              <svg class="radar" viewBox="0 0 300 300">
+                <circle cx="150" cy="150" r="135" fill="var(--surface-alt)" stroke="var(--border)" />
+                <circle cx="150" cy="150" r="90" fill="none" stroke="var(--border)" stroke-dasharray="4" />
+                <circle cx="150" cy="150" r="45" fill="none" stroke="var(--border)" stroke-dasharray="4" />
+                <g class="sweep"><path d="M150 150L150 15A135 135 0 0 1 245 55z" fill="rgba(220,38,38,0.22)"/></g>
+                <circle cx="150" cy="150" r="7" fill="var(--sos)" />
+              </svg>
+              <h3>Trusted Contacts</h3>
+              ${C.map(c => `
+                <div class="log-item">
+                  <span><strong>${esc(c.n)}</strong> (${esc(c.p)})</span>
+                  <span>
+                    <a href="sms:${encodeURIComponent(c.p)}?body=${m}">SMS</a>
+                    <a target="_blank" rel="noopener" href="https://wa.me/${c.p.replace(/\D/g, "")}?text=${m}">WhatsApp</a>
+                  </span>
+                </div>
+              `).join("")}
+            </div>
+            <div>
+              <h3>Nearby Safe Havens (2 km)</h3>
+              ${VENUES.map((x, i) => `
+                <div class="log-item">
+                  <div>
+                    <strong>${esc(x[0])}</strong> <span class="mut">(${esc(x[1])} · ${x[2]} km)</span><br>
+                    <span id="v${i}" class="mut">Broadcasting alert...</span>
+                  </div>
+                  <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[0])}+near+${S.loc.lat},${S.loc.lng}">Route</a>
+                </div>
+              `).join("")}
+              <h3 style="margin-top:12px">System Audit Log</h3>
+              ${S.log.map(l => `<div class="log-item">${esc(l)}</div>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function cancelSos() {
+      clearSosTimers();
+      S.active = false;
+      stopRec();
+      stat();
+      toast("SOS deactivated. Glad you are safe.");
+      render();
+    }
+
+    async function rec() {
+      const id = `clip_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const entry = {
+        id,
+        t: new Date().toLocaleString(),
+        g: `${S.loc.lat.toFixed(4)}, ${S.loc.lng.toFixed(4)}`,
+        u: null,
+        hasAudio: false
+      };
+      try {
+        const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find(type =>
+          typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(type)
+        ) || "";
+        const m = mimeType ? new MediaRecorder(s, { mimeType }) : new MediaRecorder(s);
+        const ch = [];
+        m.ondataavailable = e => { if (e.data && e.data.size > 0) ch.push(e.data); };
+        m.onstop = async () => {
+          s.getTracks().forEach(t => t.stop());
+          const blob = new Blob(ch, { type: m.mimeType || mimeType || "audio/webm" });
+          await vaultDB.saveClip(id, blob);
+          const target = VAULT.find(item => item.id === id);
+          if (target) {
+            target.hasAudio = true;
+            target.u = URL.createObjectURL(blob);
+          }
+          ls.set("vault", VAULT.map(({ u, ...rest }) => rest));
+        };
+        entry.hasAudio = true;
+        VAULT.unshift(entry);
+        ls.set("vault", VAULT.map(({ u, ...rest }) => rest));
+        m.start();
+        window._m = m;
+        S.log.push("Local audio capture started");
+      } catch {
+        VAULT.unshift({ ...entry, demo: 1 });
+        ls.set("vault", VAULT.map(({ u, ...rest }) => rest));
       }
+    }
 
-      if (key === "⌫") {
-        currentInput = currentInput.length > 1 ? currentInput.slice(0, -1) : "0";
-        updateCalcScreen();
-        return;
-      }
+    function stopRec() { try { window._m && window._m.state !== "inactive" && window._m.stop(); } catch {} }
 
-      if (key === "=") {
-        if (currentInput.trim() === sosPin) {
-          disguiseOverlay.classList.remove("active");
-          triggerSilentSOS("Calculator PIN");
-          currentInput = "0";
-          expression = "";
-          updateCalcScreen();
+    function shortcut() {
+      const u = location.href.split("#")[0].split("?")[0] + "?sos=auto";
+      modal(`
+        <h3>Hardware Quick-Launch URL</h3>
+        <p class="mut" style="margin:6px 0">Bind this URL to iOS Back Tap, Action Button, or Android Power Button double-press for instant SOS launch:</p>
+        <input readonly value="${esc(u)}" onclick="this.select()">
+        <button class="btn" style="width:100%" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(u)}');toast('URL copied to clipboard')">Copy Trigger URL</button>
+      `);
+    }
+
+    async function shakeToggle() {
+      const next = !window._sk;
+      if (next && window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function") {
+        try {
+          const res = await DeviceMotionEvent.requestPermission();
+          if (res !== "granted") {
+            toast("Motion permission denied");
+            return;
+          }
+        } catch {
+          toast("Unable to request motion permission");
           return;
         }
-        try {
-          const cleanExpr = (expression + currentInput).replace(/[^0-9+\-*/.%()]/g, "");
-          const result = Function(`"use strict"; return (${cleanExpr})`)();
-          expression = `${cleanExpr} =`;
-          currentInput = String(Number.isFinite(result) ? result : "0");
-        } catch {
-          currentInput = "Error";
-        }
-        updateCalcScreen();
-        return;
       }
+      window._sk = next;
+      const el = $("#sk");
+      if (el) el.textContent = next ? "On" : "Off";
+      toast(next ? "Double-shake SOS enabled" : "Double-shake SOS disabled");
+    }
 
-      if (["+", "-", "*", "/", "%"].includes(key)) {
-        expression = `${currentInput} ${key} `;
-        currentInput = "0";
-        updateCalcScreen();
-        return;
+    let shk = 0, lastS = 0;
+    addEventListener("devicemotion", e => {
+      if (!window._sk) return;
+      const a = e.accelerationIncludingGravity;
+      if (!a) return;
+      if (Math.hypot(a.x, a.y, a.z) > 28) {
+        const n = Date.now();
+        if (n - lastS > 250 && n - lastS < 1200) shk++;
+        else if (n - lastS >= 1200) shk = 1;
+        lastS = n;
+        if (shk >= 2) { shk = 0; sos("Double-Shake Gesture"); }
       }
+    });
 
-      if (currentInput === "0" && key !== ".") {
-        currentInput = key;
+    /* TAB 2: WALK & SAFE MAP */
+    function walk(v) {
+      const t = S.trip;
+      const isGoogle = S.mapProvider === "google";
+      const mapSrc = isGoogle
+        ? `https://maps.google.com/maps?q=${S.loc.lat},${S.loc.lng}&z=15&output=embed`
+        : `https://www.openstreetmap.org/export/embed.html?bbox=${S.loc.lng - 0.012},${S.loc.lat - 0.008},${S.loc.lng + 0.012},${S.loc.lat + 0.008}&marker=${S.loc.lat},${S.loc.lng}`;
+
+      v.innerHTML = `
+        <div class="card col-8">
+          <div class="card-header" style="flex-wrap:wrap">
+            <div class="card-title">${ICONS.map} Safe Navigation &amp; Google Maps</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn ${isGoogle ? "" : "g"} s" onclick="S.mapProvider='google';render()">Google Maps</button>
+              <button class="btn ${!isGoogle ? "" : "g"} s" onclick="S.mapProvider='osm';render()">OpenStreetMap</button>
+              <button class="btn g s" onclick="track()">Update GPS</button>
+            </div>
+          </div>
+
+          <iframe title="Interactive Safe Map" style="width:100%;height:340px;border:1px solid var(--border);border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapSrc}"></iframe>
+
+          <div class="row" style="margin-top:12px;flex-wrap:wrap">
+            <a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${S.loc.lat},${S.loc.lng}">Open Live Pin in Google Maps ${ICONS.ext}</a>
+            <a class="btn g s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/police+station+or+hospital/@${S.loc.lat},${S.loc.lng},15z">Find Police &amp; Hospitals Nearby ${ICONS.ext}</a>
+          </div>
+
+          <h3 style="margin-top:16px">Verified Safe Havens Near Your Coordinates</h3>
+          ${VENUES.map(x => `
+            <div class="log-item">
+              <span><strong>${esc(x[0])}</strong> <span class="mut">(${esc(x[1])} · ${x[2]} km away)</span></span>
+              <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x[0])}&travelmode=walking">Google Maps Directions ${ICONS.ext}</a>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="col-4" style="display:flex;flex-direction:column;gap:20px">
+          <div class="card">
+            <div class="card-header"><div class="card-title">${ICONS.shield} Walk With Me Timer</div></div>
+            ${t ? `
+              <p style="font-size:38px;font-weight:800;text-align:center;margin:8px 0" id="cd">--:--</p>
+              <p class="mut" style="text-align:center;margin-bottom:12px">Next Safe PIN check-in in <strong id="nx">--</strong>s</p>
+              <button class="btn" style="width:100%" onclick="endTrip()">Confirm Safe Arrival</button>
+            ` : `
+              <p class="mut">Automated check-ins during your commute. Missing a PIN prompt automatically dispatches a Silent SOS.</p>
+              <select id="dur">
+                <option value="30">Demo Mode — 30 Seconds</option>
+                <option value="600">10 Minutes</option>
+                <option value="900">15 Minutes</option>
+                <option value="1800">30 Minutes</option>
+                <option value="3600">60 Minutes</option>
+              </select>
+              <input id="tp" maxlength="4" inputmode="numeric" placeholder="Set 4-digit Safe PIN (e.g. 1234)">
+              <button class="btn" style="width:100%;margin-top:4px" onclick="startTrip()">Start Monitored Walk</button>
+            `}
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">${ICONS.phone} Simulated Incoming Call</div></div>
+            <p class="mut">Trigger a realistic voice call to exit uncomfortable situations smoothly.</p>
+            <select id="fn">
+              <option>Dad</option>
+              <option>Cab Driver</option>
+              <option>Roommate Ananya</option>
+            </select>
+            <div class="row" style="margin-top:6px">
+              <button class="btn s" onclick="fake(0)">Ring Now</button>
+              <button class="btn g s" onclick="fake(5)">Ring in 5s</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">${ICONS.battery} Low-Battery Failsafe</div></div>
+            <p class="mut">Automatically transmits your last known GPS coordinates if battery drops below 10% during an active trip.</p>
+            <input type="range" min="1" max="100" value="${S.batt}" oninput="S.batt=+this.value;$('#bv').textContent=S.batt+'%';batt()">
+            <p style="font-size:13px">Simulated Battery Level: <strong id="bv">${S.batt}%</strong></p>
+          </div>
+        </div>
+      `;
+      if (t) tick();
+    }
+
+    function startTrip() {
+      const d = +$("#dur").value, p = $("#tp").value;
+      if (!/^\d{4}$/.test(p)) return toast("Please enter a 4-digit Safe PIN");
+      clearInterval(S.iv);
+      S.trip = { end: Date.now() + d * 1000, pin: p, every: d <= 30 ? 10 : 300, next: Date.now() + (d <= 30 ? 10 : 300) * 1000, low: 0 };
+      toast("Monitored walk started");
+      render();
+      S.iv = setInterval(tick, 1000);
+    }
+
+    function tick() {
+      const t = S.trip;
+      if (!t) return clearInterval(S.iv);
+      const n = Date.now(), r = Math.max(0, Math.round((t.end - n) / 1000)), c = $("#cd");
+      if (c) {
+        c.textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0");
+        const nx = $("#nx");
+        if (nx) nx.textContent = Math.max(0, Math.round((t.next - n) / 1000));
+      }
+      if (r <= 0) return endTrip(1);
+      if (n >= t.next && !t.ask) {
+        t.ask = 1;
+        vib([400, 200, 400]);
+        const o = modal(`
+          <h3>Safety Check-In Required</h3>
+          <p class="mut" style="margin:6px 0">Enter your 4-digit Safe PIN within 15 seconds to confirm you are safe.</p>
+          <input id="cp" maxlength="4" inputmode="numeric" placeholder="••••">
+          <button class="btn" style="width:100%" onclick="chk()">Verify PIN</button>
+        `);
+        t.o = o;
+        t.dl = setTimeout(() => {
+          if (o.isConnected) o.remove();
+          if (S.trip) { S.trip = null; clearInterval(S.iv); sos("Missed Check-In"); toast("Missed check-in — SOS dispatched"); }
+        }, 15000);
+      }
+    }
+
+    function chk() {
+      const t = S.trip;
+      if (!t) return;
+      if ($("#cp").value === t.pin) {
+        clearTimeout(t.dl);
+        if (t.o && t.o.isConnected) t.o.remove();
+        t.ask = 0;
+        t.next = Date.now() + t.every * 1000;
+        toast("Check-in verified");
       } else {
-        if (key === "." && currentInput.includes(".")) return;
-        currentInput += key;
+        toast("Incorrect PIN");
+        vib(100);
       }
-      updateCalcScreen();
-    });
+    }
 
-    // PIN Save
-    document.getElementById("savePinBtn").addEventListener("click", () => {
-      const val = document.getElementById("pinInput").value.trim();
-      if (!val) return;
-      sosPin = val;
-      localStorage.setItem("aura_sos_pin", sosPin);
-      document.getElementById("pinSavedMsg").textContent = "Saved!";
-    });
+    function endTrip(ok) {
+      clearInterval(S.iv);
+      if (S.trip) {
+        if (S.trip.dl) clearTimeout(S.trip.dl);
+        if (S.trip.o && S.trip.o.isConnected) S.trip.o.remove();
+      }
+      S.trip = null;
+      toast(ok ? "Journey completed safely" : "Arrival confirmed");
+      if (tab === 1) render();
+    }
 
-    // Init
-    renderRoles();
-    renderQuote();
-    renderRules();
-    startAutoSlide();
+    function batt() {
+      if (S.trip && S.batt < 10 && !S.trip.low) {
+        S.trip.low = 1;
+        toast("Low battery (<10%): Last known GPS sent to contacts");
+      }
+    }
+
+    function fake(d) {
+      const n = $("#fn").value;
+      toast(d ? `Scheduling incoming call in ${d}s...` : "Incoming call...");
+      setTimeout(() => {
+        vib([500, 300, 500]);
+        const f = document.createElement("div");
+        f.className = "full call";
+        f.innerHTML = `
+          <div>
+            <p style="opacity:0.7;letter-spacing:0.1em;text-transform:uppercase;font-size:12px">Incoming Voice Call</p>
+            <h1 style="font-size:36px;margin-top:10px">${esc(n)}</h1>
+            <p id="cst" style="opacity:0.8;margin-top:12px">Mobile • Ringing...</p>
+          </div>
+          <div class="row" style="width:100%;max-width:300px;gap:40px">
+            <button class="btn" style="background:#dc2626;border-radius:99px;height:56px" id="dc">Decline</button>
+            <button class="btn" style="background:#16a34a;border-radius:99px;height:56px" id="ac">Answer</button>
+          </div>
+        `;
+        $("#app").append(f);
+        $("#dc").onclick = () => { f.remove(); try { speechSynthesis.cancel(); } catch {} };
+        $("#ac").onclick = () => {
+          $("#cst").textContent = "00:01 • Connected";
+          try {
+            speechSynthesis.speak(new SpeechSynthesisUtterance(
+              n === "Dad" ? "Hey, I am outside the gate waiting for you. Come out whenever you are ready." :
+              n === "Cab Driver" ? "Hello, I have arrived at the main pickup point." :
+              "Hey, where have you reached? I am tracking your live location right now."
+            ));
+          } catch {}
+        };
+      }, d * 1000);
+    }
+
+    /* TAB 3: RIGHTS & GUIDES */
+    function empower(v) {
+      const s = STORIES[S.story];
+      const cats = ["All", ...new Set(LAWS.map(l => l[2]))];
+      v.innerHTML = `
+        <div class="card col-8">
+          <div class="card-header">
+            <div class="card-title">${ICONS.book} Legal Rights &amp; Personal Safety Handbook</div>
+            <span class="badge">${LAWS.length} Verified Guides</span>
+          </div>
+          <div class="pills">${cats.map(c => `<button class="pill ${c === S.lc ? "on" : ""}" onclick="S.lc='${esc(c)}';render()">${esc(c)}</button>`).join("")}</div>
+          <div class="laws-grid">
+            ${LAWS.filter(l => S.lc === "All" || l[2] === S.lc).map(l => `
+              <details class="acc">
+                <summary>${esc(l[0])}</summary>
+                <p>${esc(l[1])}</p>
+              </details>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card col-4">
+          <div class="card-header">
+            <div class="card-title">${ICONS.users} Case Studies &amp; Stories</div>
+          </div>
+          <div class="pills">${STORIES.map((x, i) => `<button class="pill ${i === S.story ? "on" : ""}" onclick="S.story=${i};S.pg=0;render()">${esc(x[0])}</button>`).join("")}</div>
+          <div class="story-box">
+            <span class="badge" style="margin-bottom:8px">${esc(s[1])}</span>
+            <h3 style="margin-bottom:8px">${esc(s[0])}</h3>
+            <p>${esc(s[2][S.pg])}</p>
+          </div>
+          <div class="row sp" style="margin-top:14px">
+            <button class="btn g s" onclick="pgn(-1)">Previous</button>
+            <span class="mut" style="text-align:center">Chapter ${S.pg + 1} of ${s[2].length}</span>
+            <button class="btn s" onclick="pgn(1)">Next</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function pgn(d) {
+      const n = STORIES[S.story][2].length;
+      S.pg = Math.max(0, Math.min(n - 1, S.pg + d));
+      render();
+    }
+
+    /* TAB 4: NGO NETWORK */
+    function ngo(v) {
+      const cats = ["All", "Emergency Shelter", "Legal Aid", "Skill & Career Growth", "Counseling"];
+      v.innerHTML = `
+        <div class="card col-12">
+          <div class="card-header">
+            <div class="card-title">${ICONS.users} Verified NGO &amp; Support Directory</div>
+            <button class="btn s" onclick="form('Organization Partnership','Aura Network')">Register an NGO</button>
+          </div>
+          <div class="pills" style="margin-bottom:0">${cats.map(c => `<button class="pill ${c === S.cat ? "on" : ""}" onclick="S.cat='${esc(c)}';render()">${esc(c)}</button>`).join("")}</div>
+        </div>
+        ${NGO.filter(n => S.cat === "All" || n[1] === S.cat).map(n => `
+          <div class="card col-4">
+            <div class="row sp" style="margin-bottom:8px">
+              <span class="badge">${esc(n[1])}</span>
+              <span class="mut" style="font-weight:700">Verified</span>
+            </div>
+            <h3 style="font-size:16px;margin-bottom:6px">${esc(n[0])}</h3>
+            <p class="mut" style="margin-bottom:14px">${esc(n[2])}</p>
+            <div class="row">
+              <button class="btn s" onclick="form('Volunteer Application','${esc(n[0])}')">Volunteer</button>
+              <button class="btn g s" onclick="form('Support Request','${esc(n[0])}')">Request Support</button>
+            </div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function form(t, n) {
+      const o = modal(`
+        <h3>${esc(t)} — ${esc(n)}</h3>
+        <p class="mut" style="margin:4px 0 10px">Your inquiry is routed directly to the organization’s coordinator.</p>
+        <input id="f1" placeholder="Full Name">
+        <input id="f2" placeholder="Phone Number or Email">
+        <textarea id="f3" rows="3" placeholder="How can they assist or how would you like to contribute?"></textarea>
+        <button class="btn" style="width:100%" id="fs">Submit Request</button>
+      `);
+      o.querySelector("#fs").onclick = () => {
+        const nameVal = $("#f1").value.trim();
+        if (!nameVal) return toast("Please enter your name");
+        o.querySelector(".sh").innerHTML = `
+          <h3>Request Confirmed</h3>
+          <p style="margin:10px 0">Thank you, <strong>${esc(nameVal)}</strong>. Your ${esc(t.toLowerCase())} with <strong>${esc(n)}</strong> has been logged (Reference #AU${Math.floor(Math.random() * 90000 + 10000)}).</p>
+          <button class="btn g" style="width:100%" onclick="this.closest('.ov').remove()">Done</button>
+        `;
+      };
+    }
+
+    /* TAB 5: EVIDENCE VAULT */
+    async function hydrateVaultAudio() {
+      let changed = false;
+      for (const item of VAULT) {
+        if (item.hasAudio && !item.u && item.id) {
+          const url = await vaultDB.getClipUrl(item.id);
+          if (url) {
+            item.u = url;
+            changed = true;
+          }
+        }
+      }
+      if (changed && tab === 4) render();
+    }
+
+    function vault(v) {
+      v.innerHTML = `
+        <div class="card col-6">
+          <div class="card-header">
+            <div class="card-title">${ICONS.lock} Incident &amp; Audio Evidence Vault</div>
+            <span class="badge">${VAULT.length} Logs</span>
+          </div>
+          ${VAULT.length ? VAULT.map(e => `
+            <div class="log-item" style="flex-direction:column;align-items:stretch">
+              <div class="row sp"><strong>${esc(e.t)}</strong><span class="mut">GPS: ${esc(e.g)}</span></div>
+              ${e.u ? `<audio controls src="${e.u}" style="width:100%;margin-top:8px"></audio>` : `<span class="mut" style="margin-top:4px">${e.hasAudio ? "Loading saved audio..." : "Metadata & GPS timestamp preserved locally"}</span>`}
+            </div>
+          `).join("") : '<p class="mut">No incident logs recorded. Triggering SOS automatically stores timestamped location and audio records here.</p>'}
+        </div>
+
+        <div class="col-6" style="display:flex;flex-direction:column;gap:20px">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">${ICONS.users} Trusted Emergency Contacts (${C.length}/5)</div>
+            </div>
+            ${C.map((c, i) => `
+              <div class="log-item">
+                <span><strong>${esc(c.n)}</strong> · <span class="mut">${esc(c.p)}</span></span>
+                <button class="btn g s" onclick="removeC(${i})">Remove</button>
+              </div>
+            `).join("")}
+            ${C.length < 5 ? `
+              <div class="row" style="margin-top:8px">
+                <input id="cn" placeholder="Contact Name">
+                <input id="cph" placeholder="+91..." inputmode="tel">
+              </div>
+              <button class="btn" style="width:100%;margin-top:4px" onclick="addC()">Add Trusted Contact</button>
+            ` : ""}
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">${ICONS.shield} Stealth Calculator SOS PIN</div></div>
+            <p class="mut">Entering this PIN followed by <strong>=</strong> in Stealth Calculator mode triggers a silent SOS (current PIN: <strong>${esc(PIN)}</strong>).</p>
+            <div class="row" style="margin-top:6px">
+              <input id="pn" value="${esc(PIN)}" maxlength="8" inputmode="numeric">
+              <button class="btn" style="flex:none" onclick="PIN=($('#pn').value.trim()||'911');ls.set('pin',PIN);toast('Stealth PIN updated');render()">Save PIN</button>
+            </div>
+          </div>
+        </div>
+      `;
+      hydrateVaultAudio();
+    }
+
+    function removeC(i) {
+      C.splice(i, 1);
+      ls.set("contacts", C);
+      render();
+    }
+
+    function addC() {
+      const n = $("#cn").value.trim(), p = $("#cph").value.trim();
+      if (!n || !p) return toast("Enter both name and phone number");
+      if (C.length >= 5) return toast("Maximum 5 trusted contacts allowed");
+      C.push({ n, p });
+      ls.set("contacts", C);
+      render();
+    }
+
+    /* STEALTH DISGUISE CALCULATOR */
+    function disguise() {
+      if ($("#dg")) return;
+      const d = document.createElement("div");
+      d.className = "full calc";
+      d.id = "dg";
+      let expr = "", mode = 0, note = ls.get("stealth_note", "");
+
+      const evalExpr = raw => {
+        const clean = raw.replace(/[^0-9+\-*/.%() ]/g, "").trim();
+        if (!clean) return "0";
+        const val = Function(`"use strict"; return (${clean});`)();
+        return Number.isFinite(val) ? String(val) : "Error";
+      };
+
+      const draw = () => {
+        d.innerHTML = `
+          <header>
+            <strong>${mode ? "Personal Notes" : "Calculator"}</strong>
+            <div class="row" style="flex:none">
+              <button class="btn g s" id="sw">${mode ? "Calculator" : "Notes"}</button>
+              <button class="btn g s" id="ex">Exit Stealth</button>
+            </div>
+          </header>
+          ${mode ? `
+            <textarea id="nt" style="flex:1;margin:20px auto;max-width:720px;width:calc(100% - 32px);resize:none" placeholder="Write quick notes...">${esc(note)}</textarea>
+          ` : `
+            <div class="d" id="cdsp">${esc(expr || "0")}</div>
+            <div class="keys">
+              ${["C", "DEL", "%", "/", "7", "8", "9", "*", "4", "5", "6", "-", "1", "2", "3", "+", "0", ".", "SOS", "="].map(k => `
+                <button class="${["/", "*", "-", "+", "="].includes(k) ? "o" : ""}" data-k="${k}">${k}</button>
+              `).join("")}
+            </div>
+          `}
+        `;
+
+        $("#sw").onclick = () => {
+          if (mode && $("#nt")) {
+            note = $("#nt").value;
+            ls.set("stealth_note", note);
+          }
+          mode = mode ? 0 : 1;
+          draw();
+        };
+
+        $("#ex").onclick = () => {
+          if (mode && $("#nt")) ls.set("stealth_note", $("#nt").value);
+          d.remove();
+        };
+
+        if (mode && $("#nt")) {
+          $("#nt").oninput = e => {
+            note = e.target.value;
+            ls.set("stealth_note", note);
+          };
+        }
+
+        d.querySelectorAll("[data-k]").forEach(btn => {
+          btn.onclick = () => {
+            const k = btn.dataset.k;
+            if (k === "C") {
+              expr = "";
+            } else if (k === "DEL") {
+              expr = expr.slice(0, -1);
+            } else if (k === "SOS") {
+              d.remove();
+              sos("Stealth Calculator");
+              return;
+            } else if (k === "=") {
+              if (expr.trim() === String(PIN)) {
+                expr = "";
+                d.remove();
+                sos("Stealth PIN");
+                return;
+              }
+              expr = evalExpr(expr);
+            } else {
+              expr += k;
+            }
+            const disp = $("#cdsp");
+            if (disp) disp.textContent = expr || "0";
+          };
+        });
+      };
+
+      draw();
+      $("#app").append(d);
+    }
+
+    renderNav();
+    render();
+    getLoc();
+
+    if (new URLSearchParams(location.search).get("sos") === "auto") {
+      sos("Hardware Quick-Launch");
+    }
   </script>
 </body>
 </html>
