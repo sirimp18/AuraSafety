@@ -19,11 +19,6 @@
       --sos: #dc2626;
       --sos-soft: #fee2e2;
       --shadow: 0 12px 32px -10px rgba(225, 29, 116, 0.18);
-      --calc-shell: #ffe4ee;
-      --calc-screen: #fff8fb;
-      --calc-num: #ffffff;
-      --calc-op: #fbcfe8;
-      --calc-eq: #ec4899;
     }
 
     body.dark-theme {
@@ -40,11 +35,6 @@
       --sos: #ef4444;
       --sos-soft: #450a0a;
       --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65);
-      --calc-shell: #361223;
-      --calc-screen: #220a15;
-      --calc-num: #45172d;
-      --calc-op: #5c1c3b;
-      --calc-eq: #db2777;
     }
 
     * {
@@ -69,7 +59,6 @@
       padding: 16px;
     }
 
-    /* Header */
     .topbar {
       display: flex;
       align-items: center;
@@ -142,13 +131,6 @@
       border-color: var(--accent);
     }
 
-    .btn-sos {
-      background: var(--sos);
-      color: #fff;
-      border-color: var(--sos);
-    }
-
-    /* Main Grid */
     .main-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -196,7 +178,6 @@
       font-size: 0.84rem;
     }
 
-    /* Role Tabs */
     .role-pills {
       display: flex;
       gap: 7px;
@@ -225,7 +206,6 @@
       border-color: var(--accent);
     }
 
-    /* Role Showcase */
     .role-stage {
       display: grid;
       grid-template-columns: 1fr;
@@ -240,7 +220,7 @@
 
     @media (min-width: 600px) {
       .role-stage {
-        grid-template-columns: 185px 1fr;
+        grid-template-columns: 170px 1fr;
       }
     }
 
@@ -255,9 +235,10 @@
       }
     }
 
-    .role-visual-wrap {
-      width: 170px;
-      height: 170px;
+    /* Animated Woman Character Circle */
+    .woman-circle {
+      width: 152px;
+      height: 152px;
       margin: 0 auto;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 25%, var(--accent-soft), var(--bg-elevated));
@@ -266,50 +247,45 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      position: relative;
     }
 
-    .role-visual-wrap svg {
-      width: 156px;
-      height: 156px;
+    .woman-svg {
+      width: 142px;
+      height: 142px;
     }
 
-    /* Role SVG Animations */
-    .anim-float {
-      animation: gentleFloat 3.2s ease-in-out infinite;
-      transform-origin: center;
-    }
-    .anim-wave {
-      animation: gentleWave 2.4s ease-in-out infinite;
+    .woman-breathe {
+      animation: womanBreathe 2.8s ease-in-out infinite;
       transform-box: fill-box;
-      transform-origin: bottom center;
+      transform-origin: center bottom;
     }
-    .anim-pulse-item {
-      animation: softPulse 2.6s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .anim-stride {
-      animation: runStride 1.4s ease-in-out infinite;
+
+    .woman-nod {
+      animation: womanNod 3.2s ease-in-out infinite;
       transform-box: fill-box;
       transform-origin: center;
     }
 
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+    .woman-jog {
+      animation: womanJog 1.25s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
     }
-    @keyframes gentleWave {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(6deg); }
+
+    @keyframes womanBreathe {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.015); }
     }
-    @keyframes softPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
+
+    @keyframes womanNod {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(2.5deg); }
+      70% { transform: rotate(-2deg); }
     }
-    @keyframes runStride {
-      0%, 100% { transform: translateX(-2px) rotate(-2deg); }
-      50% { transform: translateX(3px) rotate(2deg); }
+
+    @keyframes womanJog {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
     }
 
     .role-badge {
@@ -350,7 +326,6 @@
       flex-wrap: wrap;
     }
 
-    /* Silent SOS */
     .sos-box {
       text-align: center;
       padding: 14px;
@@ -400,7 +375,6 @@
       margin-top: 10px;
     }
 
-    /* Quote & Location */
     .quote-box {
       margin-top: 14px;
       padding: 14px;
@@ -441,7 +415,6 @@
       margin-top: 8px;
     }
 
-    /* Tab Views */
     .tab-panel {
       display: none;
     }
@@ -477,7 +450,6 @@
       margin-bottom: 4px;
     }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -507,11 +479,11 @@
       color: var(--accent-strong);
     }
 
-    /* Pink Disguise Calculator Overlay */
+    /* Pink Calculator Disguise Overlay */
     .disguise-overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(160deg, #ffe4ef 0%, #ffd1e3 55%, #ffc2db 100%);
+      background: linear-gradient(160deg, #ffe4ef 0%, #ffd0e4 55%, #ffc0da 100%);
       color: #4a102a;
       z-index: 100;
       display: none;
@@ -525,24 +497,24 @@
       display: flex;
     }
 
-    .pink-calc-shell {
+    .pink-calc-card {
       width: 100%;
-      max-width: 370px;
+      max-width: 365px;
       background: #fff0f6;
       border: 2px solid #f472b6;
       border-radius: 26px;
       padding: 18px;
-      box-shadow: 0 22px 48px rgba(219, 39, 119, 0.25);
+      box-shadow: 0 20px 44px rgba(219, 39, 119, 0.24);
     }
 
-    .calc-top {
+    .pink-calc-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
     }
 
-    .calc-badge {
+    .pink-calc-pill {
       font-size: 0.78rem;
       font-weight: 700;
       color: #be185d;
@@ -552,19 +524,17 @@
       border: 1px solid #f9a8d4;
     }
 
-    .calc-screen {
-      width: 100%;
+    .pink-calc-screen {
       background: #ffffff;
       border: 2px solid #f9a8d4;
       border-radius: 16px;
       padding: 12px 14px;
       text-align: right;
       margin-bottom: 14px;
-      box-shadow: inset 0 2px 6px rgba(236, 72, 153, 0.1);
     }
 
-    .calc-expr {
-      font-size: 0.78rem;
+    .pink-calc-sub {
+      font-size: 0.76rem;
       color: #9d174d;
       min-height: 18px;
       overflow: hidden;
@@ -572,20 +542,20 @@
       white-space: nowrap;
     }
 
-    .calc-display {
+    .pink-calc-main {
       font-size: 2rem;
       font-weight: 800;
       color: #4a102a;
       overflow-x: auto;
     }
 
-    .calc-keys {
+    .pink-calc-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
 
-    .calc-key {
+    .p-key {
       height: 52px;
       border-radius: 14px;
       border: 1px solid #f9a8d4;
@@ -595,47 +565,47 @@
       transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .calc-key:active {
+    .p-key:active {
       transform: scale(0.95);
     }
 
-    .key-num {
+    .p-num {
       background: #ffffff;
       color: #500724;
     }
 
-    .key-num:hover {
+    .p-num:hover {
       background: #fdf2f8;
     }
 
-    .key-op {
+    .p-op {
       background: #fbcfe8;
       color: #9d174d;
     }
 
-    .key-op:hover {
+    .p-op:hover {
       background: #f9a8d4;
     }
 
-    .key-eq {
+    .p-eq {
       background: #ec4899;
       color: #ffffff;
       border-color: #db2777;
     }
 
-    .key-eq:hover {
+    .p-eq:hover {
       background: #db2777;
     }
 
-    .calc-notes {
+    .pink-notes-box {
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px dashed #f472b6;
     }
 
-    .calc-notes textarea {
+    .pink-notes-box textarea {
       width: 100%;
-      min-height: 64px;
+      min-height: 62px;
       border-radius: 12px;
       border: 1px solid #f9a8d4;
       background: #fffafd;
@@ -794,54 +764,78 @@
     <button class="nav-btn" data-tab="vault">🔐 Vault</button>
   </nav>
 
-  <!-- PINK DISGUISE CALCULATOR -->
+  <!-- PINK CALCULATOR DISGUISE OVERLAY -->
   <div class="disguise-overlay" id="disguiseOverlay" aria-hidden="true">
-    <div class="pink-calc-shell">
-      <div class="calc-top">
-        <span class="calc-badge">💗 Pink Calc</span>
+    <div class="pink-calc-card">
+      <div class="pink-calc-header">
+        <span class="pink-calc-pill">💗 Pink Calculator</span>
         <button class="btn" id="exitDisguiseBtn" style="padding:5px 10px; font-size:0.76rem; background:#fce7f3; color:#9d174d; border-color:#f9a8d4;">Exit</button>
       </div>
 
-      <div class="calc-screen">
-        <div class="calc-expr" id="calcExpr"></div>
-        <div class="calc-display" id="calcDisplay">0</div>
+      <div class="pink-calc-screen">
+        <div class="pink-calc-sub" id="calcSub"></div>
+        <div class="pink-calc-main" id="calcMain">0</div>
       </div>
 
-      <div class="calc-keys" id="calcKeys">
-        <button class="calc-key key-op" data-key="C">C</button>
-        <button class="calc-key key-op" data-key="⌫">⌫</button>
-        <button class="calc-key key-op" data-key="%">%</button>
-        <button class="calc-key key-op" data-key="/">÷</button>
+      <div class="pink-calc-grid" id="calcGrid">
+        <button class="p-key p-op" data-k="C">C</button>
+        <button class="p-key p-op" data-k="⌫">⌫</button>
+        <button class="p-key p-op" data-k="%">%</button>
+        <button class="p-key p-op" data-k="/">÷</button>
 
-        <button class="calc-key key-num" data-key="7">7</button>
-        <button class="calc-key key-num" data-key="8">8</button>
-        <button class="calc-key key-num" data-key="9">9</button>
-        <button class="calc-key key-op" data-key="*">×</button>
+        <button class="p-key p-num" data-k="7">7</button>
+        <button class="p-key p-num" data-k="8">8</button>
+        <button class="p-key p-num" data-k="9">9</button>
+        <button class="p-key p-op" data-k="*">×</button>
 
-        <button class="calc-key key-num" data-key="4">4</button>
-        <button class="calc-key key-num" data-key="5">5</button>
-        <button class="calc-key key-num" data-key="6">6</button>
-        <button class="calc-key key-op" data-key="-">−</button>
+        <button class="p-key p-num" data-k="4">4</button>
+        <button class="p-key p-num" data-k="5">5</button>
+        <button class="p-key p-num" data-k="6">6</button>
+        <button class="p-key p-op" data-k="-">−</button>
 
-        <button class="calc-key key-num" data-key="1">1</button>
-        <button class="calc-key key-num" data-key="2">2</button>
-        <button class="calc-key key-num" data-key="3">3</button>
-        <button class="calc-key key-op" data-key="+">+</button>
+        <button class="p-key p-num" data-k="1">1</button>
+        <button class="p-key p-num" data-k="2">2</button>
+        <button class="p-key p-num" data-k="3">3</button>
+        <button class="p-key p-op" data-k="+">+</button>
 
-        <button class="calc-key key-num" data-key="00">00</button>
-        <button class="calc-key key-num" data-key="0">0</button>
-        <button class="calc-key key-num" data-key=".">.</button>
-        <button class="calc-key key-eq" data-key="=">=</button>
+        <button class="p-key p-num" data-k="00">00</button>
+        <button class="p-key p-num" data-k="0">0</button>
+        <button class="p-key p-num" data-k=".">.</button>
+        <button class="p-key p-eq" data-k="=">=</button>
       </div>
 
-      <div class="calc-notes">
-        <label style="font-size:0.78rem; font-weight:700; color:#9d174d;">Quick Notes</label>
-        <textarea id="disguiseNotes" placeholder="Jot down notes or reminders..."></textarea>
+      <div class="pink-notes-box">
+        <label style="font-size:0.78rem; font-weight:700; color:#9d174d;">Notes</label>
+        <textarea id="disguiseNotes" placeholder="Quick note..."></textarea>
       </div>
     </div>
   </div>
 
   <script>
+    // Animated Woman SVG helper (woman character in each role, no standalone book/stethoscope props)
+    function womanAvatar({ outfitColor, trimColor, hairColor, motionClass = "woman-breathe", extraHair = "" }) {
+      return `
+        <svg class="woman-svg" viewBox="0 0 144 144" fill="none">
+          <g class="${motionClass}">
+            ${extraHair}
+            <!-- Shoulders & Outfit -->
+            <path d="M26 134 C28 96, 116 96, 118 134 Z" fill="${outfitColor}"/>
+            <path d="M54 102 L72 124 L90 102" fill="${trimColor}"/>
+            <!-- Neck -->
+            <rect x="64" y="80" width="16" height="16" rx="7" fill="#fed7aa"/>
+            <!-- Head -->
+            <circle cx="72" cy="60" r="22" fill="#fed7aa"/>
+            <!-- Hair -->
+            <path d="M48 58 C48 33, 96 33, 96 58 C98 76, 93 90, 87 95 L57 95 C51 89, 48 74, 48 58 Z" fill="${hairColor}"/>
+            <!-- Face -->
+            <circle cx="65" cy="61" r="2.2" fill="#3b1325"/>
+            <circle cx="79" cy="61" r="2.2" fill="#3b1325"/>
+            <path d="M67 71 Q72 75 77 71" stroke="#be185d" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `;
+    }
+
     const ROLES = [
       {
         id: "teacher",
@@ -849,28 +843,12 @@
         badge: "📚 Educator",
         tip: "Leaving school late? Park near the entrance, walk out with a colleague, and keep your keys in hand.",
         affirmation: "✨ You shape futures—protect your own.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <!-- Blazer / Cardigan -->
-              <path d="M40 144 C42 106, 118 106, 120 144 Z" fill="#db2777"/>
-              <path d="M62 110 L80 132 L98 110" fill="#fbcfe8"/>
-              <!-- Head & Hair -->
-              <circle cx="80" cy="68" r="22" fill="#fed7aa"/>
-              <path d="M56 66 C56 42, 104 42, 104 66 C106 82, 100 94, 96 98 L64 98 C58 92, 56 80, 56 66 Z" fill="#4a192c"/>
-              <!-- Glasses -->
-              <rect x="65" y="63" width="12" height="9" rx="2" stroke="#831843" stroke-width="2.2"/>
-              <rect x="83" y="63" width="12" height="9" rx="2" stroke="#831843" stroke-width="2.2"/>
-              <line x1="77" y1="67" x2="83" y2="67" stroke="#831843" stroke-width="2"/>
-              <path d="M75 78 Q80 82 85 78" stroke="#9d174d" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Textbook -->
-              <g class="anim-pulse-item">
-                <rect x="96" y="106" width="32" height="24" rx="4" fill="#f472b6" stroke="#831843" stroke-width="2"/>
-                <line x1="112" y1="106" x2="112" y2="130" stroke="#831843" stroke-width="2"/>
-              </g>
-            </g>
-          </svg>
-        `
+        avatar: womanAvatar({
+          outfitColor: "#db2777",
+          trimColor: "#fbcfe8",
+          hairColor: "#4a192c",
+          motionClass: "woman-nod"
+        })
       },
       {
         id: "doctor",
@@ -878,26 +856,12 @@
         badge: "🩺 Physician",
         tip: "Night shifts end in dark car parks—ask security to escort you and share your live location.",
         affirmation: "✨ You heal others; protecting yourself is part of the oath.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <!-- Scrubs & White Coat -->
-              <path d="M42 144 C44 106, 116 106, 118 144 Z" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
-              <path d="M64 110 L80 138 L96 110" fill="#f9a8d4"/>
-              <!-- Head & Hair -->
-              <circle cx="80" cy="68" r="22" fill="#fde68a"/>
-              <path d="M57 68 C57 43, 103 43, 103 68 L105 94 L55 94 Z" fill="#3b1325"/>
-              <circle cx="73" cy="68" r="2.2" fill="#3b1325"/>
-              <circle cx="87" cy="68" r="2.2" fill="#3b1325"/>
-              <path d="M75 78 Q80 82 85 78" stroke="#be185d" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Stethoscope -->
-              <g class="anim-pulse-item">
-                <path d="M63 112 C63 128, 97 128, 97 112" stroke="#e11d74" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="80" cy="133" r="6" fill="#ec4899"/>
-              </g>
-            </g>
-          </svg>
-        `
+        avatar: womanAvatar({
+          outfitColor: "#f472b6",
+          trimColor: "#ffffff",
+          hairColor: "#3b1325",
+          motionClass: "woman-breathe"
+        })
       },
       {
         id: "chef",
@@ -905,27 +869,12 @@
         badge: "🍳 Culinary",
         tip: "Kitchens close late: tell someone when you leave and skip shortcuts through empty lanes after service.",
         affirmation: "✨ You feed the world. Take care of the cook.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <!-- Double-breasted Chef Jacket -->
-              <path d="M42 144 C44 108, 116 108, 118 144 Z" fill="#fff1f7" stroke="#ec4899" stroke-width="2"/>
-              <circle cx="74" cy="122" r="2.5" fill="#ec4899"/>
-              <circle cx="74" cy="133" r="2.5" fill="#ec4899"/>
-              <!-- Face & Hair -->
-              <circle cx="80" cy="74" r="20" fill="#fed7aa"/>
-              <path d="M60 72 C60 60, 100 60, 100 72" stroke="#4a192c" stroke-width="5"/>
-              <circle cx="73" cy="74" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="74" r="2" fill="#3b1325"/>
-              <path d="M75 82 Q80 86 85 82" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Chef Hat -->
-              <g class="anim-wave">
-                <path d="M58 55 C48 40, 66 24, 80 30 C94 24, 112 40, 102 55 Z" fill="#ffffff" stroke="#f472b6" stroke-width="2.2"/>
-                <rect x="62" y="52" width="36" height="9" rx="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.8"/>
-              </g>
-            </g>
-          </svg>
-        `
+        avatar: womanAvatar({
+          outfitColor: "#ec4899",
+          trimColor: "#fff1f7",
+          hairColor: "#500724",
+          motionClass: "woman-nod"
+        })
       },
       {
         id: "mother",
@@ -933,23 +882,12 @@
         badge: "👶 Caregiver",
         tip: "Teach your kids a family code word and keep a trusted-contact list on every phone at home.",
         affirmation: "✨ Strength is the quietest kind of love.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <path d="M40 144 C42 106, 118 106, 120 144 Z" fill="#f9a8d4"/>
-              <circle cx="74" cy="66" r="20" fill="#fed7aa"/>
-              <path d="M54 64 C54 42, 94 42, 94 64 C96 80, 92 92, 86 96 L60 96 C54 90, 54 78, 54 64 Z" fill="#500724"/>
-              <circle cx="68" cy="66" r="2" fill="#3b1325"/>
-              <circle cx="80" cy="66" r="2" fill="#3b1325"/>
-              <path d="M70 75 Q74 79 78 75" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Cradled Little One -->
-              <g class="anim-pulse-item">
-                <circle cx="103" cy="108" r="13" fill="#fde68a" stroke="#ec4899" stroke-width="2"/>
-                <ellipse cx="98" cy="128" rx="22" ry="12" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
-              </g>
-            </g>
-          </svg>
-        `
+        avatar: womanAvatar({
+          outfitColor: "#f9a8d4",
+          trimColor: "#fce7f3",
+          hairColor: "#4a192c",
+          motionClass: "woman-breathe"
+        })
       },
       {
         id: "engineer",
@@ -957,23 +895,12 @@
         badge: "⚙️ Builder",
         tip: "After a late deploy or site visit, book cabs through the app and share your live trip.",
         affirmation: "✨ You build the future. Build your boundaries too.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <path d="M42 144 C44 108, 116 108, 118 144 Z" fill="#be185d"/>
-              <circle cx="80" cy="70" r="20" fill="#fed7aa"/>
-              <path d="M60 72 L60 96 L100 96 L100 72" stroke="#4a192c" stroke-width="4" fill="none"/>
-              <circle cx="73" cy="71" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="71" r="2" fill="#3b1325"/>
-              <path d="M75 80 Q80 84 85 80" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Hard Hat -->
-              <g class="anim-wave">
-                <path d="M56 56 C56 38, 104 38, 104 56 Z" fill="#f472b6" stroke="#831843" stroke-width="2"/>
-                <rect x="50" y="54" width="60" height="6" rx="3" fill="#fbcfe8" stroke="#831843" stroke-width="2"/>
-              </g>
-            </g>
-          </svg>
-        `
+        avatar: womanAvatar({
+          outfitColor: "#be185d",
+          trimColor: "#fbcfe8",
+          hairColor: "#3b1325",
+          motionClass: "woman-nod"
+        })
       },
       {
         id: "entrepreneur",
@@ -981,24 +908,12 @@
         badge: "💼 Founder",
         tip: "Meeting new clients? Choose public venues and share the plan with a trusted contact first.",
         affirmation: "✨ Build boldly. Check in loudly.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <path d="M40 144 C42 106, 118 106, 120 144 Z" fill="#9d174d"/>
-              <path d="M66 110 L80 128 L94 110" fill="#fce7f3"/>
-              <circle cx="80" cy="68" r="21" fill="#fde68a"/>
-              <path d="M58 66 C58 43, 102 43, 102 66 L104 92 L56 92 Z" fill="#3b1325"/>
-              <circle cx="73" cy="68" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="68" r="2" fill="#3b1325"/>
-              <path d="M75 78 Q80 82 85 78" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Briefcase -->
-              <g class="anim-pulse-item">
-                <rect x="96" y="114" width="28" height="20" rx="4" fill="#f472b6" stroke="#500724" stroke-width="2"/>
-                <path d="M105 114 V109 H115 V114" stroke="#500724" stroke-width="2"/>
-              </g>
-            </g>
-          </svg>
-        `
+        avatar: womanAvatar({
+          outfitColor: "#9d174d",
+          trimColor: "#f9a8d4",
+          hairColor: "#500724",
+          motionClass: "woman-breathe"
+        })
       },
       {
         id: "athlete",
@@ -1006,21 +921,13 @@
         badge: "🏃‍♀️ Runner",
         tip: "Vary your running route and keep one earbud out so you hear the world around you.",
         affirmation: "✨ Strong legs, sharper instincts.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-stride">
-              <path d="M44 144 C46 110, 114 110, 116 144 Z" fill="#ec4899"/>
-              <circle cx="80" cy="66" r="20" fill="#fed7aa"/>
-              <!-- Ponytail -->
-              <path d="M98 60 C116 54, 120 72, 104 78" stroke="#500724" stroke-width="6" stroke-linecap="round"/>
-              <path d="M60 64 C60 44, 100 44, 100 64 Z" fill="#500724"/>
-              <rect x="60" y="54" width="40" height="6" rx="3" fill="#fbcfe8"/>
-              <circle cx="73" cy="66" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="66" r="2" fill="#3b1325"/>
-              <path d="M75 76 Q80 80 85 76" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-            </g>
-          </svg>
-        `
+        avatar: womanAvatar({
+          outfitColor: "#e11d74",
+          trimColor: "#fbcfe8",
+          hairColor: "#500724",
+          motionClass: "woman-jog",
+          extraHair: `<path d="M92 50 C112 44, 116 64, 96 70" stroke="#500724" stroke-width="6" stroke-linecap="round"/>`
+        })
       },
       {
         id: "student",
@@ -1028,47 +935,34 @@
         badge: "🎓 Scholar",
         tip: "Walk in groups after dark and keep campus security on speed-dial.",
         affirmation: "✨ Your voice belongs in every room.",
-        svg: `
-          <svg viewBox="0 0 160 160" fill="none">
-            <g class="anim-float">
-              <path d="M42 144 C44 108, 116 108, 118 144 Z" fill="#f472b6"/>
-              <circle cx="80" cy="72" r="20" fill="#fed7aa"/>
-              <path d="M60 70 C60 54, 100 54, 100 70 L102 96 L58 96 Z" fill="#4a192c"/>
-              <circle cx="73" cy="72" r="2" fill="#3b1325"/>
-              <circle cx="87" cy="72" r="2" fill="#3b1325"/>
-              <path d="M75 81 Q80 85 85 81" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-              <!-- Graduation Cap -->
-              <g class="anim-wave">
-                <polygon points="80,28 112,42 80,56 48,42" fill="#be185d" stroke="#500724" stroke-width="2"/>
-                <path d="M106 45 V62" stroke="#fbcfe8" stroke-width="2.5" stroke-linecap="round"/>
-              </g>
-            </g>
-          </svg>
-        `
+        avatar: womanAvatar({
+          outfitColor: "#f472b6",
+          trimColor: "#ffe4ef",
+          hairColor: "#4a192c",
+          motionClass: "woman-nod"
+        })
       }
     ];
 
     const QUOTES = [
-      { text: "“Never ever underestimate the power of a woman.”", author: "— Sudha Murty" },
-      { text: "“Still I rise.”", author: "— Maya Angelou" },
-      { text: "“Trust your instincts; they usually know before your head catches up.”", author: "— Aura Safety Guide" }
+      { text: "“Dare to dream, and dare to do.”", author: "— Kiran Bedi" },
+      { text: "“The sky is not the limit; it is only the beginning.”", author: "— Kalpana Chawla" },
+      { text: "“Still I rise.”", author: "— Maya Angelou" }
     ];
 
     const RULES = [
       { cat: "Travel", title: "Share Live Trip Details", body: "Send your cab or transit route and expected arrival time to a trusted contact before heading out." },
       { cat: "Night Safety", title: "Well-Lit Routes & Groups", body: "Prefer busy streets, open shops, or group walks after dark rather than quiet shortcuts." },
       { cat: "Rights", title: "Zero-FIR & Free Legal Aid", body: "You can report an incident at any police station, and NALSA (15100) provides free legal guidance." },
-      { cat: "Digital", title: "Check Location Permissions", body: "Keep location sharing on only with trusted contacts and review app permissions regularly." }
+      { cat: "Online", title: "Check Location Permissions", body: "Keep location sharing on only with trusted contacts and review app permissions regularly." }
     ];
 
-    // State
     let roleIdx = 0;
     let quoteIdx = 0;
     let autoSlide = true;
     let slideTimer = null;
     let sosPin = localStorage.getItem("aura_sos_pin") || "911";
 
-    // Theme
     const savedTheme = localStorage.getItem("aura_theme");
     if (savedTheme === "dark") {
       document.body.classList.add("dark-theme");
@@ -1081,7 +975,6 @@
       document.getElementById("themeToggle").textContent = isDark ? "🌙" : "☀️";
     });
 
-    // Role Carousel
     function renderRoles() {
       const pillsEl = document.getElementById("rolePills");
       const stageEl = document.getElementById("roleStage");
@@ -1095,7 +988,7 @@
       counterEl.textContent = `${roleIdx + 1} / ${ROLES.length}`;
 
       stageEl.innerHTML = `
-        <div class="role-visual-wrap">${current.svg}</div>
+        <div class="woman-circle">${current.avatar}</div>
         <div>
           <span class="role-badge">${current.badge}</span>
           <h3 class="role-heading">${current.label}</h3>
@@ -1141,7 +1034,6 @@
       startAutoSlide();
     });
 
-    // Quotes
     function renderQuote() {
       document.getElementById("quoteText").textContent = QUOTES[quoteIdx].text;
       document.getElementById("quoteAuthor").textContent = QUOTES[quoteIdx].author;
@@ -1153,10 +1045,9 @@
     });
 
     document.getElementById("bookmarkQuoteBtn").addEventListener("click", () => {
-      document.getElementById("sosStatus").textContent = "Quote bookmarked for quick inspiration.";
+      document.getElementById("sosStatus").textContent = "Quote bookmarked.";
     });
 
-    // Silent SOS Trigger
     function triggerSilentSOS(source = "Silent Hold") {
       if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
       document.getElementById("appStatus").textContent = "SOS Active";
@@ -1197,7 +1088,6 @@
     window.addEventListener("pointerup", () => cancelHold(true));
     window.addEventListener("pointercancel", () => cancelHold(true));
 
-    // Tabs
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -1207,7 +1097,6 @@
       });
     });
 
-    // Handbook
     function renderRules() {
       const cats = ["All", ...new Set(RULES.map((r) => r.cat))];
       const filtersEl = document.getElementById("handbookFilters");
@@ -1238,12 +1127,12 @@
       draw();
     }
 
-    // Pink Disguise Calculator Logic
+    // Pink Calculator in Disguise Mode
     const disguiseOverlay = document.getElementById("disguiseOverlay");
-    const calcDisplay = document.getElementById("calcDisplay");
-    const calcExpr = document.getElementById("calcExpr");
-    let currentInput = "0";
-    let expression = "";
+    const calcMain = document.getElementById("calcMain");
+    const calcSub = document.getElementById("calcSub");
+    let currentVal = "0";
+    let pendingExpr = "";
 
     document.getElementById("openDisguiseBtn").addEventListener("click", () => {
       disguiseOverlay.classList.add("active");
@@ -1255,67 +1144,66 @@
       disguiseOverlay.setAttribute("aria-hidden", "true");
     });
 
-    function updateCalcScreen() {
-      calcDisplay.textContent = currentInput;
-      calcExpr.textContent = expression;
+    function refreshCalc() {
+      calcMain.textContent = currentVal;
+      calcSub.textContent = pendingExpr;
     }
 
-    document.getElementById("calcKeys").addEventListener("click", (e) => {
-      const btn = e.target.closest(".calc-key");
+    document.getElementById("calcGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".p-key");
       if (!btn) return;
-      const key = btn.dataset.key;
+      const k = btn.dataset.k;
 
-      if (key === "C") {
-        currentInput = "0";
-        expression = "";
-        updateCalcScreen();
+      if (k === "C") {
+        currentVal = "0";
+        pendingExpr = "";
+        refreshCalc();
         return;
       }
 
-      if (key === "⌫") {
-        currentInput = currentInput.length > 1 ? currentInput.slice(0, -1) : "0";
-        updateCalcScreen();
+      if (k === "⌫") {
+        currentVal = currentVal.length > 1 ? currentVal.slice(0, -1) : "0";
+        refreshCalc();
         return;
       }
 
-      if (key === "=") {
-        if (currentInput.trim() === sosPin) {
+      if (k === "=") {
+        if (currentVal.trim() === sosPin) {
           disguiseOverlay.classList.remove("active");
-          triggerSilentSOS("Calculator PIN");
-          currentInput = "0";
-          expression = "";
-          updateCalcScreen();
+          triggerSilentSOS("Pink Calc PIN");
+          currentVal = "0";
+          pendingExpr = "";
+          refreshCalc();
           return;
         }
         try {
-          const cleanExpr = (expression + currentInput).replace(/[^0-9+\-*/.%()]/g, "");
-          const result = Function(`"use strict"; return (${cleanExpr})`)();
-          expression = `${cleanExpr} =`;
-          currentInput = String(Number.isFinite(result) ? result : "0");
+          const safeExpr = (pendingExpr + currentVal).replace(/[^0-9+\-*/.%()]/g, "");
+          const ans = Function(`"use strict"; return (${safeExpr})`)();
+          pendingExpr = `${safeExpr} =`;
+          currentVal = String(Number.isFinite(ans) ? ans : "0");
         } catch {
-          currentInput = "Error";
+          currentVal = "Error";
         }
-        updateCalcScreen();
+        refreshCalc();
         return;
       }
 
-      if (["+", "-", "*", "/", "%"].includes(key)) {
-        expression = `${currentInput} ${key} `;
-        currentInput = "0";
-        updateCalcScreen();
+      if (["+", "-", "*", "/", "%"].includes(k)) {
+        pendingExpr = `${currentVal} ${k} `;
+        currentVal = "0";
+        refreshCalc();
         return;
       }
 
-      if (currentInput === "0" && key !== ".") {
-        currentInput = key;
+      if (currentVal === "0" && k !== ".") {
+        currentVal = k;
       } else {
-        if (key === "." && currentInput.includes(".")) return;
-        currentInput += key;
+        if (k === "." && currentVal.includes(".")) return;
+        currentVal += k;
       }
-      updateCalcScreen();
+      refreshCalc();
     });
 
-    // PIN Save
     document.getElementById("savePinBtn").addEventListener("click", () => {
       const val = document.getElementById("pinInput").value.trim();
       if (!val) return;
@@ -1324,7 +1212,6 @@
       document.getElementById("pinSavedMsg").textContent = "Saved!";
     });
 
-    // Init
     renderRoles();
     renderQuote();
     renderRules();
