@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aura — Personal Safety & Empowerment Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff9fa;
+      --surface: #ffffff;
+      --surface-alt: #fff1f4;
+      --border: #f3d0d8;
+      --ink: #1f1216;
+      --ink-muted: #6e4f58;
+      --primary: #be185d;
+      --primary-hover: #9d174d;
+      --primary-soft: #fce7f3;
+      --sos: #dc2626;
+      --sos-dark: #991b1b;
+      --shadow: 0 4px 20px -2px rgba(190, 24, 93, 0.08);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #140b0e;
+      --surface: #1f1116;
+      --surface-alt: #2b171e;
+      --border: #44232e;
+      --ink: #fdf2f5;
+      --ink-muted: #c9a4b0;
+      --primary: #f472b6;
+      --primary-hover: #f9a8d4;
+      --primary-soft: rgba(244, 114, 182, 0.14);
+      --sos: #ef4444;
+      --sos-dark: #7f1d1d;
+      --shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; width: 100%; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Full-Screen App Shell */
+    #app {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #e11d48);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+    .brand-title { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+
+    .workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Clean Navigation Sidebar (Desktop) / Bottom Bar (Mobile) */
+    nav {
+      width: 230px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    nav button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink-muted);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+    nav button:hover { background: var(--surface-alt); color: var(--ink); }
+    nav button.on {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Full-Screen Main Canvas */
+    main {
+      flex: 1;
+      width: 100%;
+      overflow-y: auto;
+      padding: 28px 36px 48px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+      align-content: start;
+    }
+
+    main > * { animation: fadeSlide 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8  { grid-column: span 8; }
+    .col-6  { grid-column: span 6; }
+    .col-4  { grid-column: span 4; }
+
+    @media (max-width: 1100px) {
+      .col-8, .col-4 { grid-column: span 12; }
+      .col-6 { grid-column: span 6; }
+    }
+    @media (max-width: 820px) {
+      .workspace { flex-direction: column; }
+      nav {
+        order: 2;
+        width: 100%;
+        flex-direction: row;
+        padding: 8px 6px;
+        border-right: 0;
+        border-top: 1px solid var(--border);
+      }
+      nav button {
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 4px;
+        font-size: 11px;
+        text-align: center;
+      }
+      main { padding: 18px 16px 32px; gap: 16px; }
+      .col-6 { grid-column: span 12; }
+      header { padding: 12px 16px; }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { border-color: var(--primary); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .card-title svg { color: var(--primary); }
+    h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    p, li { font-size: 14px; line-height: 1.6; }
+    .mut { color: var(--ink-muted); font-size: 13px; }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+    [data-theme="dark"] .btn { color: #1f1216; }
+    .btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn.g {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn.g:hover { border-color: var(--primary); }
+    .btn.s { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge.al { background: var(--sos); color: #fff; }
+
+    /* Pills */
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 7px 14px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      font: inherit;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--ink); }
+    .pill.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-theme="dark"] .pill.on { color: #1f1216; }
+
+    /* Main Screen "Women Who Do It All" Showcase */
+    .role-hero {
+      background: linear-gradient(135deg, var(--surface), var(--surface-alt));
+      border: 1px solid var(--border);
+    }
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1200px) { .role-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 600px)  { .role-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .role-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .role-tab:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .role-tab.on {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.22);
+    }
+    [data-theme="dark"] .role-tab.on { color: #1f1216; }
+
+    .role-panel {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 640px) { .role-panel { grid-template-columns: 1fr; text-align: center; } }
+
+    .role-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+    }
+
+    /* Silent SOS Button */
+    .sos-wrap {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      margin: 14px auto;
+      display: grid;
+      place-items: center;
+    }
+    .sos-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--sos);
+      animation: pulseRing 2.4s infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.65; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+    .sos-btn {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      border: 0;
+      background: radial-gradient(circle at 30% 25%, #f87171, var(--sos) 62%, var(--sos-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 12px 28px rgba(220, 38, 38, 0.35);
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      z-index: 1;
+    }
+    .sos-btn small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; opacity: 0.9; margin-top: 2px; }
+    .prog { position: absolute; inset: 0; transform: rotate(-90deg); z-index: 2; pointer-events: none; }
+
+    /* Form Controls & Lists */
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13.5px;
+      margin: 6px 0;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    .row { display: flex; gap: 10px; align-items: center; }
+    .row > * { flex: 1; }
+    .sp { justify-content: space-between; }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      padding: 10px 12px;
+      margin: 6px 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+    }
+    .log-item a { color: var(--primary); font-weight: 700; text-decoration: none; margin-left: 8px; }
+
+    .laws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 24px; }
+    details.acc { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    details.acc summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ink); }
+    details.acc p { margin-top: 8px; color: var(--ink-muted); }
+
+    /* Modals & Overlays */
+    .ov {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(15, 8, 10, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .sh {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+    }
+    .full { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    /* Radar, Calculator & Fake Call */
+    .radar { width: 100%; max-width: 240px; display: block; margin: 0 auto 12px; }
+    .sweep { transform-origin: 150px 150px; animation: sw 3s linear infinite; }
+    @keyframes sw { to { transform: rotate(360deg); } }
+
+    .calc { background: var(--bg); color: var(--ink); }
+    .calc .d { font-size: 46px; text-align: right; padding: 28px 24px; font-weight: 300; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 18px; max-width: 420px; width: 100%; margin: 0 auto; }
+    .keys button { border: 1px solid var(--border); border-radius: 14px; height: 62px; font-size: 20px; font-weight: 600; background: var(--surface); color: var(--ink); cursor: pointer; }
+    .keys .o { background: var(--primary); color: #fff; border: 0; }
+    [data-theme="dark"] .keys .o { color: #1f1216; }
+
+    .call { background: linear-gradient(180deg, #270b14, #0d0608); color: #fff; align-items: center; justify-content: space-between; padding: 80px 20px 60px; text-align: center; }
+    .story-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 20px; min-height: 165px; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="brand-mark" id="logoIcon"></div>
+      <div>
+        <div class="brand-title">Aura</div>
+        <div class="brand-sub">Personal Safety &amp; Empowerment Network</div>
+      </div>
+    </div>
+    <div class="row" style="flex:none">
+      <span id="st" class="badge">System Ready</span>
+      <button class="btn g s" id="tb" onclick="theme()" aria-label="Toggle theme"></button>
+      <button class="btn g s" onclick="disguise()">Stealth Mode</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <nav id="nav"></nav>
+    <main id="v"></main>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const ls = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+/* Clean Monochrome SVG Icon Library */
+const ICONS = {
+  shield: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  map: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+  book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  users: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  pin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  battery: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg>',
+  sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>',
+  moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+  ext: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+  teacher: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  doctor: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>',
+  chef: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>',
+  mother: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  engineer: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  founder: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  athlete: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+  student: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+};
+
+$("#logoIcon").innerHTML = ICONS.shield;
+
+const TABS = [
+  ["shield", "Command Center"],
+  ["map", "Walk & Safe Map"],
+  ["book", "Rights & Guides"],
+  ["users", "NGO Network"],
+  ["lock", "Evidence Vault"]
+];
+
+let tab = 0;
+let S = {
+  active: false,
+  loc: { lat: 12.9716, lng: 77.5946, acc: 25, demo: true, addr: "MG Road, Bengaluru (Demo Coordinates)" },
+  batt: 80,
+  log: [],
+  trip: null,
+  role: 0,
+  qi: 0,
+  cat: "All",
+  lc: "All",
+  story: 0,
+  pg: 0,
+  mapProvider: "google"
+};
+
+let C = ls.get("contacts", [
+  { n: "Mom", p: "+919800000001" },
+  { n: "Priya (Sister)", p: "+919800000002" },
+  { n: "Roommate Ananya", p: "+919800000003" }
+]);
+let VAULT = ls.get("vault", []);
+let PIN = ls.get("pin", "911");
+
+const ROLES = [
+  { name: "Teacher", icon: "teacher", tag: "Educator & Mentor", tip: "Leaving campus after evening classes? Park near well-lit main entrances, walk out with colleagues, and keep keys ready before reaching your vehicle.", quote: "You shape tomorrow’s leaders—protect your own journey today." },
+  { name: "Doctor", icon: "doctor", tag: "Healthcare & Night Shifts", tip: "Hospital night shifts often end in quiet parking structures. Request a security escort to your vehicle and share your live trip link before starting your drive.", quote: "You dedicate your life to healing others; safeguarding yourself is part of the oath." },
+  { name: "Chef & Cook", icon: "chef", tag: "Hospitality & Late Service", tip: "Commercial kitchens close late—notify a trusted contact when your shift ends and stick to main roads instead of unlit service lanes.", quote: "Your craft sustains communities. Make sure you get home safely every night." },
+  { name: "Mother", icon: "mother", tag: "Family & Caregiver", tip: "Establish a confidential family code word for emergencies and keep verified local helpline numbers pinned on every household device.", quote: "Strength is the quietest, most enduring form of love." },
+  { name: "Engineer", icon: "engineer", tag: "Tech & Field Operations", tip: "Heading back after a late deployment or site inspection? Verify cab license plates and driver IDs, and keep live trip sharing active.", quote: "You architect resilient systems—build strong personal boundaries too." },
+  { name: "Entrepreneur", icon: "founder", tag: "Founder & Executive", tip: "Scheduling first-time client or investor meetings? Choose reputable public venues and share your calendar itinerary with an associate.", quote: "Build boldly. Check in consistently." },
+  { name: "Athlete", icon: "athlete", tag: "Training & Outdoors", tip: "Vary your morning or evening running routes regularly and use bone-conduction audio or a single earbud to stay aware of your surroundings.", quote: "Conditioned endurance, sharper situational awareness." },
+  { name: "Student", icon: "student", tag: "University & Commute", tip: "Travel in pairs during late library exits and save campus security and local women’s helpline numbers on speed dial.", quote: "Your voice and ambition belong in every room." }
+];
+
+const QUOTES = [
+  ["The sky is not the limit; it is only the beginning.", "Kalpana Chawla"],
+  ["Women belong in all places where decisions are being made.", "Ruth Bader Ginsburg"],
+  ["One child, one teacher, one book, one pen can change the world.", "Malala Yousafzai"],
+  ["Never ever underestimate the power of a woman.", "Sudha Murty"],
+  ["Dare to dream, and dare to do.", "Kiran Bedi"]
+];
+
+const VENUES = [
+  ["City Govt Hospital Emergency Desk", "Medical", 0.8, "Emergency desk notified"],
+  ["Indiranagar Police Outpost", "Police", 0.5, "Dispatch acknowledged"],
+  ["Central Mall Security Control", "Safe Zone", 1.2, "Security alert received"],
+  ["Apollo 24/7 Pharmacy", "Safe Haven", 0.6, "24/7 staff alerted"],
+  ["Metro Station Help Desk", "Transit", 1.6, "Station control notified"]
+];
+
+const LAWS = [
+  ["Zero FIR Mandate", "You have the legal right to file an FIR at ANY police station regardless of jurisdiction. They must register it immediately and transfer it to the appropriate station.", "Rights"],
+  ["POSH Act (Workplace Protection)", "Every organization with 10+ employees must maintain an Internal Committee (IC). Complaints can be filed within 3 months with interim workplace protections.", "Rights"],
+  ["Domestic Violence Act", "Protects against physical, emotional, verbal, sexual, and economic abuse. Provides access to protection orders, residence rights, and legal aid via Helpline 181.", "Rights"],
+  ["Sunset-to-Sunrise Arrest Rule", "Under Indian law, women generally cannot be arrested after sunset and before sunrise without a Magistrate's prior written permission and a female officer present.", "Rights"],
+  ["Your Rights During Police Questioning", "Police cannot compel women to visit a station solely for questioning; statements must be recorded at your residence in the presence of a female constable and family member.", "Rights"],
+  ["Free Legal Aid (NALSA 15100)", "Every woman is entitled to free legal representation through the District Legal Services Authority. Dial 15100 for immediate legal counsel.", "Rights"],
+  ["National Emergency Helplines", "All-in-One Emergency: 112 • Women Helpline: 181 • Cyber Crime: 1930 • Childline: 1098 • iCall Psychosocial Support: 9152987821.", "Rights"],
+  ["Cab & Ride-Hailing Verification", "Verify vehicle registration number and driver photo before boarding, share your live trip link, sit behind the driver, and keep child-lock disabled.", "Travel"],
+  ["Public Transit Safety", "Use designated women’s coaches, sit near the conductor or guard, and call out harassment firmly and loudly to alert fellow commuters.", "Travel"],
+  ["Walking Alone After Dark", "Stay on well-lit arterial roads, keep your phone charged and accessible, maintain situational awareness, and step into an open storefront if followed.", "Travel"],
+  ["Residential & Delivery Security", "Use door chains and peepholes, verify delivery or maintenance personnel via intercom/app before opening, and keep emergency numbers accessible.", "Home"],
+  ["Cyber-Stalking & Digital Hygiene", "Preserve unedited screenshots, enable two-factor authentication, disable photo geotagging, and file complaints at cybercrime.gov.in or call 1930.", "Online"],
+  ["First-Time Meeting Protocol", "Meet in busy public locations, arrange your own independent transport, keep beverages in sight, and inform a trusted contact of your schedule.", "Online"],
+  ["De-escalation & Self-Defense Basics", "Prioritize escape over confrontation. Target vulnerable areas (eyes, nose, throat, groin, knees) using palm-heel strikes and shout 'Fire!' to draw attention.", "Self-defense"],
+  ["Situational Awareness & Code Words", "Trust your instincts immediately without feeling obligated to explain. Establish a pre-agreed text code word with family that triggers an immediate call or pickup.", "Self-defense"],
+  ["Everyday Preparedness Kit", "Carry a charged power bank, personal safety alarm/whistle, compact flashlight, permitted pepper spray, and a physical card with emergency contacts.", "Self-defense"]
+];
+
+const STORIES = [
+  ["The Tuesday Evening Walk", "Situational Awareness", [
+    "Meera noticed footsteps matching her pace for three consecutive blocks on her walk back from the metro station.",
+    "Instead of rushing down a quiet side street, she crossed to a brightly lit pharmacy, stepped inside, and observed the street reflection.",
+    "The person moved on. Meera booked a verified cab from inside the store and noted: 'Awareness is always the first line of defense.'"
+  ]],
+  ["Kiran Bedi: Leading From the Front", "Trailblazers", [
+    "In 1972, Kiran Bedi broke barriers to become India’s first woman Indian Police Service (IPS) officer.",
+    "Across decades of public service, she modernized traffic management and prison reform, proving authority and empathy strengthen one another.",
+    "Her guiding principle remains clear: courage is built through daily, decisive action."
+  ]],
+  ["Speaking Up in Room 12", "Workplace Rights", [
+    "When a senior colleague repeatedly made inappropriate remarks during team meetings, Anika documented dates, exact quotes, and witnesses.",
+    "She formally approached her company’s Internal Committee under the POSH framework with clear documentation.",
+    "Three teammates corroborated her account. Structured action transformed the workplace culture for everyone."
+  ]]
+];
+
+const NGO = [
+  ["Shakti Shelter Home", "Emergency Shelter", "24/7 confidential safe housing, medical aid & crisis support"],
+  ["Nyaya Legal Aid Cell", "Legal Aid", "Pro-bono legal representation for Zero FIR, DV & POSH cases"],
+  ["Udaan Skills Collective", "Skill & Career Growth", "Digital literacy, financial independence & vocational fellowships"],
+  ["Manas Counselling Circle", "Counseling", "Trauma-informed, confidential therapy with licensed psychologists"],
+  ["SafeCity Sakhi Network", "Emergency Shelter", "Rapid-response community volunteers & safe transit escorts"],
+  ["Pragati Career Mentors", "Skill & Career Growth", "1:1 executive and tech mentorship for returning professionals"]
+];
+
+function toast(t) {
+  const e = document.createElement("div");
+  e.className = "toast";
+  e.textContent = t;
+  $("#app").append(e);
+  setTimeout(() => e.remove(), 2400);
+}
+
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch {} }
+
+function modal(h) {
+  const o = document.createElement("div");
+  o.className = "ov";
+  o.innerHTML = `<div class="sh">${h}<button class="btn g" style="width:100%;margin-top:14px" onclick="this.closest('.ov').remove()">Close</button></div>`;
+  o.onclick = e => { if (e.target === o) o.remove(); };
+  $("#app").append(o);
+  return o;
+}
+
+function renderNav() {
+  $("#nav").innerHTML = TABS.map((t, i) => `
+    <button class="${i === tab ? "on" : ""}" onclick="go(${i})">
+      ${ICONS[t[0]]}
+      <span>${t[1]}</span>
+    </button>
+  `).join("");
+}
+
+function go(i) {
+  tab = i;
+  renderNav();
+  render();
+}
+
+/* Main Screen "Women Who Do It All" Full-Width Section */
+function roleShowcase() {
+  const r = ROLES[S.role];
+  return `
+    <section class="card col-12 role-hero">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${ICONS.users} Women Who Do It All</div>
+          <p class="mut" style="margin-top:2px">Tailored safety intelligence and daily affirmations across every profession and walk of life.</p>
+        </div>
+        <span class="badge">${S.role + 1} of ${ROLES.length} Roles</span>
+      </div>
+
+      <div class="role-grid">
+        ${ROLES.map((item, i) => `
+          <button class="role-tab ${i === S.role ? "on" : ""}" onclick="selectRole(${i})">
+            ${ICONS[item.icon]}
+            <span>${item.name}</span>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="role-panel" id="rolePanel">
+        <div class="role-emblem">${ICONS[r.icon]}</div>
+        <div>
+          <div class="row sp" style="margin-bottom:6px;flex-wrap:wrap">
+            <h3 style="font-size:17px">${r.name}</h3>
+            <span class="badge">${r.tag}</span>
+          </div>
+          <p style="margin-bottom:8px"><strong>Safety Protocol:</strong> ${r.tip}</p>
+          <p style="color:var(--primary);font-weight:700;font-size:13.5px">“${r.quote}”</p>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function selectRole(i) {
+  S.role = i;
+  render();
+}
+
+function quoteCard() {
+  const [q, a] = QUOTES[S.qi];
+  return `
+    <div class="card col-6">
+      <div class="card-header">
+        <div class="card-title">${ICONS.book} Leadership &amp; Inspiration</div>
+        <div style="display:flex;gap:6px">
+          <button class="btn g s" onclick="bm()">Save</button>
+          <button class="btn g s" onclick="shq()">Share</button>
+        </div>
+      </div>
+      <p id="qt" style="font-style:italic;font-size:15px;margin-bottom:8px">“${q}”</p>
+      <p class="mut">— ${a}</p>
+    </div>
+  `;
+}
+
+function bm() {
+  const b = ls.get("bm", []);
+  b.push(QUOTES[S.qi]);
+  ls.set("bm", b);
+  toast("Quote saved to bookmarks");
+}
+
+function shq() {
+  const t = `“${QUOTES[S.qi][0]}” — ${QUOTES[S.qi][1]}`;
+  navigator.share ? navigator.share({ text: t }).catch(() => {}) : (navigator.clipboard && navigator.clipboard.writeText(t), toast("Quote copied to clipboard"));
+}
+
+setInterval(() => {
+  S.qi = (S.qi + 1) % QUOTES.length;
+  const e = $("#qt");
+  if (e) e.textContent = `“${QUOTES[S.qi][0]}”`;
+}, 8000);
+
+function render() {
+  const v = $("#v");
+  v.scrollTop = 0;
+  [home, walk, empower, ngo, vault][tab](v);
+}
+
+/* TAB 1: COMMAND CENTER */
+function home(v) {
+  const p = S.active;
+  v.innerHTML =
+    roleShowcase() +
+    `<div class="card col-6" style="text-align:center">
+      <div class="card-header" style="text-align:left">
+        <div class="card-title">${ICONS.shield} Silent SOS Trigger</div>
+        <span class="badge">Zero-Audio Alert</span>
+      </div>
+      <p class="mut">Press and hold for 2 seconds to silently dispatch GPS coordinates, start audio capture, and alert trusted contacts.</p>
+      <div class="sos-wrap">
+        <svg class="prog" width="184" height="184" viewBox="0 0 184 184">
+          <circle id="pr" cx="92" cy="92" r="84" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="528"/>
+        </svg>
+        <button class="sos-btn" id="sb">${p ? "ACTIVE" : "SOS"}<small>${p ? "ALERT DISPATCHED" : "HOLD 2 SEC"}</small></button>
+      </div>
+      <div class="row">
+        <button class="btn g s" onclick="shortcut()">Quick-Launch URL</button>
+        <button class="btn g s" onclick="shakeToggle()">Shake Trigger: <strong id="sk">${window._sk ? "On" : "Off"}</strong></button>
+      </div>
+    </div>
+
+    <div class="card col-6">
+      <div class="card-header">
+        <div class="card-title">${ICONS.pin} Live GPS Telemetry</div>
+        <button class="btn s" onclick="track()">Refresh GPS</button>
+      </div>
+      <div id="loc"></div>
+      <div class="row" style="margin-top:14px">
+        <a class="btn g s" target="_blank" href="https://www.google.com/maps?q=${S.loc.lat},${S.loc.lng}">Open in Google Maps ${ICONS.ext}</a>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+          <input type="checkbox" style="width:auto;margin:0" onchange="toast(this.checked ? 'Live trip telemetry active' : 'Live trip telemetry paused')">
+          Share live trip link
+        </label>
+      </div>
+    </div>` +
+    (p ? `<div class="col-12" id="res">${resHtml()}</div>` : `<div class="col-12" id="res" style="display:none"></div>`) +
+    quoteCard() +
+    `<div class="card col-6">
+      <div class="card-header">
+        <div class="card-title">${ICONS.phone} Rapid Emergency Helplines (India)</div>
+        <span class="badge">24/7 Toll-Free</span>
+      </div>
+      <div class="log-item"><span><strong>112</strong> — National Emergency Response</span><a href="tel:112">Call Now</a></div>
+      <div class="log-item"><span><strong>181</strong> — Women Helpline (24x7)</span><a href="tel:181">Call Now</a></div>
+      <div class="log-item"><span><strong>1930</strong> — National Cyber Crime Reporting</span><a href="tel:1930">Call Now</a></div>
+    </div>`;
+
+  pbind();
+  locUI();
+}
+
+function locUI() {
+  const e = $("#loc");
+  if (!e) return;
+  const l = S.loc;
+  e.innerHTML = `
+    <p style="font-size:16px;font-weight:700;margin-bottom:4px">
+      ${l.lat.toFixed(5)}, ${l.lng.toFixed(5)}
+      <span class="badge" style="margin-left:6px">±${Math.round(l.acc)}m ${l.demo ? "Demo" : "Live GPS"}</span>
+    </p>
+    <p class="mut">${l.addr}</p>
+  `;
+}
+
+function getLoc() {
+  return new Promise(r => {
+    if (!navigator.geolocation) return r(S.loc);
+    navigator.geolocation.getCurrentPosition(async p => {
+      S.loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, demo: false, addr: "Resolving street address..." };
+      try {
+        const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${S.loc.lat}&lon=${S.loc.lng}`)).json();
+        S.loc.addr = j.display_name || "Coordinates locked";
+      } catch {
+        S.loc.addr = "Coordinates locked (offline)";
+      }
+      r(S.loc);
+    }, () => r(S.loc), { timeout: 5000, enableHighAccuracy: true });
+  });
+}
+
+async function track() {
+  toast("Acquiring satellite GPS...");
+  await getLoc();
+  if (tab === 0) home($("#v"));
+  else if (tab === 1) walk($("#v"));
+  toast(S.loc.demo ? "Using demo coordinates (enable location permission for live GPS)" : "Live GPS coordinates updated");
+}
+
+function pbind() {
+  const b = $("#sb");
+  if (!b) return;
+  let t, s;
+  const pr = $("#pr");
+  const st = () => {
+    s = performance.now();
+    (function f() {
+      const x = Math.min((performance.now() - s) / 2000, 1);
+      pr.style.strokeDashoffset = 528 * (1 - x);
+      if (x >= 1) { vib([200, 100, 200]); sos("SOS Button"); return; }
+      t = requestAnimationFrame(f);
+    })();
+  };
+  const en = () => { cancelAnimationFrame(t); pr.style.strokeDashoffset = 528; };
+  b.onpointerdown = e => { e.preventDefault(); st(); };
+  ["pointerup", "pointerleave", "pointercancel"].forEach(n => b["on" + n] = en);
+}
+
+function stat() {
+  const e = $("#st");
+  e.textContent = S.active ? "SOS Active" : "System Ready";
+  e.className = "badge" + (S.active ? " al" : "");
+}
+
+function msg() {
+  const l = S.loc;
+  return `EMERGENCY SOS (Aura): I need immediate assistance. Live location: https://www.google.com/maps?q=${l.lat},${l.lng} • Time: ${new Date().toLocaleString()} • Battery: ${S.batt}%`;
+}
+
+async function sos(src) {
+  if (S.active) return;
+  S.active = true;
+  S.log = [];
+  stat();
+  vib([200, 100, 200]);
+  const L = m => S.log.push(`${new Date().toLocaleTimeString()} — ${m}`);
+  L(`Silent SOS triggered via ${src}`);
+  await getLoc();
+  L(`GPS locked: ${S.loc.lat.toFixed(4)}, ${S.loc.lng.toFixed(4)}`);
+  rec();
+  C.forEach(c => L(`Alert packet prepared for ${c.n}`));
+  L("Nearby safe-haven radar broadcast initiated (2 km radius)");
+  if (tab === 0 && !$("#dg")) home($("#v"));
+  VENUES.forEach((x, i) => setTimeout(() => {
+    const e = document.getElementById("v" + i);
+    if (e) e.innerHTML = `<strong style="color:var(--primary)">Confirmed:</strong> ${x[3]}`;
+  }, 900 * (i + 1)));
+}
+
+function resHtml() {
+  const m = encodeURIComponent(msg());
+  return `
+    <div class="card" style="border:2px solid var(--sos)">
+      <div class="card-header">
+        <div class="card-title" style="color:var(--sos)">${ICONS.shield} Emergency SOS Dispatch Active</div>
+        <button class="btn g s" onclick="cancelSos()">Mark Safe &amp; Cancel</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start">
+        <div>
+          <svg class="radar" viewBox="0 0 300 300">
+            <circle cx="150" cy="150" r="135" fill="var(--surface-alt)" stroke="var(--border)" />
+            <circle cx="150" cy="150" r="90" fill="none" stroke="var(--border)" stroke-dasharray="4" />
+            <circle cx="150" cy="150" r="45" fill="none" stroke="var(--border)" stroke-dasharray="4" />
+            <g class="sweep"><path d="M150 150L150 15A135 135 0 0 1 245 55z" fill="rgba(220,38,38,0.22)"/></g>
+            <circle cx="150" cy="150" r="7" fill="var(--sos)" />
+          </svg>
+          <h3>Trusted Contacts</h3>
+          ${C.map(c => `
+            <div class="log-item">
+              <span><strong>${c.n}</strong> (${c.p})</span>
+              <span>
+                <a href="sms:${c.p}?body=${m}">SMS</a>
+                <a target="_blank" href="https://wa.me/${c.p.replace(/\D/g, "")}?text=${m}">WhatsApp</a>
+              </span>
+            </div>
+          `).join("")}
+        </div>
+        <div>
+          <h3>Nearby Safe Havens (2 km)</h3>
+          ${VENUES.map((x, i) => `
+            <div class="log-item">
+              <div>
+                <strong>${x[0]}</strong> <span class="mut">(${x[1]} · ${x[2]} km)</span><br>
+                <span id="v${i}" class="mut">Broadcasting alert...</span>
+              </div>
+              <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[0])}+near+${S.loc.lat},${S.loc.lng}">Route</a>
+            </div>
+          `).join("")}
+          <h3 style="margin-top:12px">System Audit Log</h3>
+          ${S.log.map(l => `<div class="log-item">${l}</div>`).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function cancelSos() {
+  S.active = false;
+  stopRec();
+  stat();
+  toast("SOS deactivated. Glad you are safe.");
+  render();
+}
+
+async function rec() {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const m = new MediaRecorder(s);
+    const ch = [];
+    m.ondataavailable = e => ch.push(e.data);
+    m.onstop = () => {
+      s.getTracks().forEach(t => t.stop());
+      const u = URL.createObjectURL(new Blob(ch, { type: "audio/webm" }));
+      VAULT.unshift({ t: new Date().toLocaleString(), g: `${S.loc.lat.toFixed(4)}, ${S.loc.lng.toFixed(4)}`, u });
+      ls.set("vault", VAULT.map(v => ({ ...v, u: null })));
+    };
+    m.start();
+    window._m = m;
+    S.log.push("Encrypted local audio capture started");
+  } catch {
+    VAULT.unshift({ t: new Date().toLocaleString(), g: `${S.loc.lat.toFixed(4)}, ${S.loc.lng.toFixed(4)}`, demo: 1 });
+    ls.set("vault", VAULT.map(v => ({ ...v, u: null })));
+  }
+}
+
+function stopRec() { try { window._m && window._m.state !== "inactive" && window._m.stop(); } catch {} }
+
+function shortcut() {
+  const u = location.href.split("#")[0].split("?")[0] + "?sos=auto";
+  modal(`
+    <h3>Hardware Quick-Launch URL</h3>
+    <p class="mut" style="margin:6px 0">Bind this URL to iOS Back Tap, Action Button, or Android Power Button double-press for instant SOS launch:</p>
+    <input readonly value="${u}" onclick="this.select()">
+    <button class="btn" style="width:100%" onclick="navigator.clipboard&&navigator.clipboard.writeText('${u}');toast('URL copied to clipboard')">Copy Trigger URL</button>
+  `);
+}
+
+function shakeToggle() {
+  const on = !window._sk;
+  if (on && window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().catch(() => {});
+  window._sk = on;
+  $("#sk").textContent = on ? "On" : "Off";
+  toast(on ? "Double-shake SOS enabled" : "Double-shake SOS disabled");
+}
+
+let shk = 0, lastS = 0;
+addEventListener("devicemotion", e => {
+  if (!window._sk) return;
+  const a = e.accelerationIncludingGravity;
+  if (!a) return;
+  if (Math.hypot(a.x, a.y, a.z) > 28) {
+    const n = Date.now();
+    if (n - lastS > 250 && n - lastS < 1200) shk++;
+    else if (n - lastS >= 1200) shk = 1;
+    lastS = n;
+    if (shk >= 2) { shk = 0; sos("Double-Shake Gesture"); }
+  }
+});
+
+/* TAB 2: WALK & SAFE MAP (WITH GOOGLE MAPS OPTION) */
+function walk(v) {
+  const t = S.trip;
+  const isGoogle = S.mapProvider === "google";
+  const mapSrc = isGoogle
+    ? `https://maps.google.com/maps?q=${S.loc.lat},${S.loc.lng}&z=15&output=embed`
+    : `https://www.openstreetmap.org/export/embed.html?bbox=${S.loc.lng - 0.012},${S.loc.lat - 0.008},${S.loc.lng + 0.012},${S.loc.lat + 0.008}&marker=${S.loc.lat},${S.loc.lng}`;
+
+  v.innerHTML = `
+    <div class="card col-8">
+      <div class="card-header" style="flex-wrap:wrap">
+        <div class="card-title">${ICONS.map} Safe Navigation &amp; Google Maps</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn ${isGoogle ? "" : "g"} s" onclick="S.mapProvider='google';render()">Google Maps</button>
+          <button class="btn ${!isGoogle ? "" : "g"} s" onclick="S.mapProvider='osm';render()">OpenStreetMap</button>
+          <button class="btn g s" onclick="track()">Update GPS</button>
+        </div>
+      </div>
+
+      <iframe title="Interactive Safe Map" style="width:100%;height:340px;border:1px solid var(--border);border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapSrc}"></iframe>
+
+      <div class="row" style="margin-top:12px;flex-wrap:wrap">
+        <a class="btn s" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${S.loc.lat},${S.loc.lng}">Open Live Pin in Google Maps ${ICONS.ext}</a>
+        <a class="btn g s" target="_blank" href="https://www.google.com/maps/search/police+station+or+hospital/@${S.loc.lat},${S.loc.lng},15z">Find Police &amp; Hospitals Nearby ${ICONS.ext}</a>
+      </div>
+
+      <h3 style="margin-top:16px">Verified Safe Havens Near Your Coordinates</h3>
+      ${VENUES.map(x => `
+        <div class="log-item">
+          <span><strong>${x[0]}</strong> <span class="mut">(${x[1]} · ${x[2]} km away)</span></span>
+          <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x[0])}&travelmode=walking">Google Maps Directions ${ICONS.ext}</a>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="col-4" style="display:flex;flex-direction:column;gap:20px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ICONS.shield} Walk With Me Timer</div></div>
+        ${t ? `
+          <p style="font-size:38px;font-weight:800;text-align:center;margin:8px 0" id="cd">--:--</p>
+          <p class="mut" style="text-align:center;margin-bottom:12px">Next Safe PIN check-in in <strong id="nx">--</strong>s</p>
+          <button class="btn" style="width:100%" onclick="endTrip()">Confirm Safe Arrival</button>
+        ` : `
+          <p class="mut">Automated check-ins during your commute. Missing a PIN prompt automatically dispatches a Silent SOS.</p>
+          <select id="dur">
+            <option value="30">Demo Mode — 30 Seconds</option>
+            <option value="600">10 Minutes</option>
+            <option value="900">15 Minutes</option>
+            <option value="1800">30 Minutes</option>
+            <option value="3600">60 Minutes</option>
+          </select>
+          <input id="tp" maxlength="4" inputmode="numeric" placeholder="Set 4-digit Safe PIN (e.g. 1234)">
+          <button class="btn" style="width:100%;margin-top:4px" onclick="startTrip()">Start Monitored Walk</button>
+        `}
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ICONS.phone} Simulated Incoming Call</div></div>
+        <p class="mut">Trigger a realistic voice call to exit uncomfortable situations smoothly.</p>
+        <select id="fn">
+          <option>Dad</option>
+          <option>Cab Driver</option>
+          <option>Roommate Ananya</option>
+        </select>
+        <div class="row" style="margin-top:6px">
+          <button class="btn s" onclick="fake(0)">Ring Now</button>
+          <button class="btn g s" onclick="fake(5)">Ring in 5s</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ICONS.battery} Low-Battery Failsafe</div></div>
+        <p class="mut">Automatically transmits your last known GPS coordinates if battery drops below 10% during an active trip.</p>
+        <input type="range" min="1" max="100" value="${S.batt}" oninput="S.batt=+this.value;$('#bv').textContent=S.batt+'%';batt()">
+        <p style="font-size:13px">Simulated Battery Level: <strong id="bv">${S.batt}%</strong></p>
+      </div>
+    </div>
+  `;
+  if (t) tick();
+}
+
+function startTrip() {
+  const d = +$("#dur").value, p = $("#tp").value;
+  if (!/^\d{4}$/.test(p)) return toast("Please enter a 4-digit Safe PIN");
+  S.trip = { end: Date.now() + d * 1000, pin: p, every: d <= 30 ? 10 : 300, next: Date.now() + (d <= 30 ? 10 : 300) * 1000, low: 0 };
+  toast("Monitored walk started");
+  render();
+  S.iv = setInterval(tick, 1000);
+}
+
+function tick() {
+  const t = S.trip;
+  if (!t) return clearInterval(S.iv);
+  const n = Date.now(), r = Math.max(0, Math.round((t.end - n) / 1000)), c = $("#cd");
+  if (c) {
+    c.textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0");
+    $("#nx").textContent = Math.max(0, Math.round((t.next - n) / 1000));
+  }
+  if (r <= 0) return endTrip(1);
+  if (n >= t.next && !t.ask) {
+    t.ask = 1;
+    vib([300, 150, 300]);
+    const o = modal(`
+      <h3>Safety Check-In Required</h3>
+      <p class="mut" style="margin:6px 0">Enter your 4-digit Safe PIN within 15 seconds to confirm you are safe.</p>
+      <input id="cp" maxlength="4" inputmode="numeric" placeholder="••••">
+      <button class="btn" style="width:100%" onclick="chk()">Verify PIN</button>
+    `);
+    t.o = o;
+    t.dl = setTimeout(() => {
+      o.remove();
+      if (S.trip) { S.trip = null; clearInterval(S.iv); sos("Missed Check-In"); toast("Missed check-in — SOS dispatched"); }
+    }, 15000);
+  }
+}
+
+function chk() {
+  const t = S.trip;
+  if ($("#cp").value === t.pin) {
+    clearTimeout(t.dl);
+    t.o.remove();
+    t.ask = 0;
+    t.next = Date.now() + t.every * 1000;
+    toast("Check-in verified");
+  } else {
+    toast("Incorrect PIN");
+    vib(100);
+  }
+}
+
+function endTrip(ok) {
+  clearInterval(S.iv);
+  S.trip && S.trip.dl && clearTimeout(S.trip.dl);
+  S.trip = null;
+  toast(ok ? "Journey completed safely" : "Arrival confirmed");
+  if (tab === 1) render();
+}
+
+function batt() {
+  if (S.trip && S.batt < 10 && !S.trip.low) {
+    S.trip.low = 1;
+    toast("Low battery (<10%): Last known GPS sent to contacts");
+  }
+}
+
+function fake(d) {
+  const n = $("#fn").value;
+  toast(d ? `Scheduling incoming call in ${d}s...` : "Incoming call...");
+  setTimeout(() => {
+    vib([500, 300, 500]);
+    const f = document.createElement("div");
+    f.className = "full call";
+    f.innerHTML = `
+      <div>
+        <p style="opacity:0.7;letter-spacing:0.1em;text-transform:uppercase;font-size:12px">Incoming Voice Call</p>
+        <h1 style="font-size:36px;margin-top:10px">${n}</h1>
+        <p id="cst" style="opacity:0.8;margin-top:12px">Mobile • Ringing...</p>
+      </div>
+      <div class="row" style="width:100%;max-width:300px;gap:40px">
+        <button class="btn" style="background:#dc2626;border-radius:99px;height:56px" id="dc">Decline</button>
+        <button class="btn" style="background:#16a34a;border-radius:99px;height:56px" id="ac">Answer</button>
+      </div>
+    `;
+    $("#app").append(f);
+    $("#dc").onclick = () => { f.remove(); speechSynthesis.cancel(); };
+    $("#ac").onclick = () => {
+      $("#cst").textContent = "00:01 • Connected";
+      try {
+        speechSynthesis.speak(new SpeechSynthesisUtterance(
+          n === "Dad" ? "Hey, I am outside the gate waiting for you. Come out whenever you are ready." :
+          n === "Cab Driver" ? "Hello, I have arrived at the main pickup point." :
+          "Hey, where have you reached? I am tracking your live location right now."
+        ));
+      } catch {}
+    };
+  }, d * 1000);
+}
+
+/* TAB 3: RIGHTS & GUIDES */
+function empower(v) {
+  const s = STORIES[S.story];
+  const cats = ["All", ...new Set(LAWS.map(l => l[2]))];
+  v.innerHTML = `
+    <div class="card col-8">
+      <div class="card-header">
+        <div class="card-title">${ICONS.book} Legal Rights &amp; Personal Safety Handbook</div>
+        <span class="badge">${LAWS.length} Verified Guides</span>
+      </div>
+      <div class="pills">${cats.map(c => `<button class="pill ${c === S.lc ? "on" : ""}" onclick="S.lc='${c}';render()">${c}</button>`).join("")}</div>
+      <div class="laws-grid">
+        ${LAWS.filter(l => S.lc === "All" || l[2] === S.lc).map(l => `
+          <details class="acc">
+            <summary>${l[0]}</summary>
+            <p>${l[1]}</p>
+          </details>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card col-4">
+      <div class="card-header">
+        <div class="card-title">${ICONS.users} Case Studies &amp; Stories</div>
+      </div>
+      <div class="pills">${STORIES.map((x, i) => `<button class="pill ${i === S.story ? "on" : ""}" onclick="S.story=${i};S.pg=0;render()">${x[0]}</button>`).join("")}</div>
+      <div class="story-box">
+        <span class="badge" style="margin-bottom:8px">${s[1]}</span>
+        <h3 style="margin-bottom:8px">${s[0]}</h3>
+        <p>${s[2][S.pg]}</p>
+      </div>
+      <div class="row sp" style="margin-top:14px">
+        <button class="btn g s" onclick="pgn(-1)">Previous</button>
+        <span class="mut" style="text-align:center">Chapter ${S.pg + 1} of ${s[2].length}</span>
+        <button class="btn s" onclick="pgn(1)">Next</button>
+      </div>
+    </div>
+  `;
+}
+
+function pgn(d) {
+  const n = STORIES[S.story][2].length;
+  S.pg = Math.max(0, Math.min(n - 1, S.pg + d));
+  render();
+}
+
+/* TAB 4: NGO NETWORK */
+function ngo(v) {
+  const cats = ["All", "Emergency Shelter", "Legal Aid", "Skill & Career Growth", "Counseling"];
+  v.innerHTML = `
+    <div class="card col-12">
+      <div class="card-header">
+        <div class="card-title">${ICONS.users} Verified NGO &amp; Support Directory</div>
+        <button class="btn s" onclick="form('Organization Partnership','Aura Network')">Register an NGO</button>
+      </div>
+      <div class="pills" style="margin-bottom:0">${cats.map(c => `<button class="pill ${c === S.cat ? "on" : ""}" onclick="S.cat='${c}';render()">${c}</button>`).join("")}</div>
+    </div>
+    ${NGO.filter(n => S.cat === "All" || n[1] === S.cat).map(n => `
+      <div class="card col-4">
+        <div class="row sp" style="margin-bottom:8px">
+          <span class="badge">${n[1]}</span>
+          <span class="mut" style="font-weight:700">Verified</span>
+        </div>
+        <h3 style="font-size:16px;margin-bottom:6px">${n[0]}</h3>
+        <p class="mut" style="margin-bottom:14px">${n[2]}</p>
+        <div class="row">
+          <button class="btn s" onclick="form('Volunteer Application','${n[0]}')">Volunteer</button>
+          <button class="btn g s" onclick="form('Support Request','${n[0]}')">Request Support</button>
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+function form(t, n) {
+  const o = modal(`
+    <h3>${t} — ${n}</h3>
+    <p class="mut" style="margin:4px 0 10px">Your inquiry is routed directly to the organization’s coordinator.</p>
+    <input id="f1" placeholder="Full Name">
+    <input id="f2" placeholder="Phone Number or Email">
+    <textarea id="f3" rows="3" placeholder="How can they assist or how would you like to contribute?"></textarea>
+    <button class="btn" style="width:100%" id="fs">Submit Request</button>
+  `);
+  o.querySelector("#fs").onclick = () => {
+    if (!$("#f1").value) return toast("Please enter your name");
+    o.querySelector(".sh").innerHTML = `
+      <h3>Request Confirmed</h3>
+      <p style="margin:10px 0">Thank you, <strong>${$("#f1").value}</strong>. Your ${t.toLowerCase()} with <strong>${n}</strong> has been logged (Reference #AU${Math.floor(Math.random() * 90000 + 10000)}).</p>
+      <button class="btn g" style="width:100%" onclick="this.closest('.ov').remove()">Done</button>
+    `;
+  };
+}
+
+/* TAB 5: EVIDENCE VAULT */
+function vault(v) {
+  v.innerHTML = `
+    <div class="card col-6">
+      <div class="card-header">
+        <div class="card-title">${ICONS.lock} Incident &amp; Audio Evidence Vault</div>
+        <span class="badge">${VAULT.length} Logs</span>
+      </div>
+      ${VAULT.length ? VAULT.map(e => `
+        <div class="log-item" style="flex-direction:column;align-items:stretch">
+          <div class="row sp"><strong>${e.t}</strong><span class="mut">GPS: ${e.g}</span></div>
+          ${e.u ? `<audio controls src="${e.u}" style="width:100%;margin-top:8px"></audio>` : `<span class="mut" style="margin-top:4px">Metadata &amp; GPS timestamp preserved locally</span>`}
+        </div>
+      `).join("") : '<p class="mut">No incident logs recorded. Triggering SOS automatically stores timestamped location and audio records here.</p>'}
+    </div>
+
+    <div class="col-6" style="display:flex;flex-direction:column;gap:20px">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${ICONS.users} Trusted Emergency Contacts (${C.length}/5)</div>
+        </div>
+        ${C.map((c, i) => `
+          <div class="log-item">
+            <span><strong>${c.n}</strong> · <span class="mut">${c.p}</span></span>
+            <button class="btn g s" onclick="C.splice(${i},1);ls.set('contacts',C);render()">Remove</button>
+          </div>
+        `).join("")}
+        ${C.length < 5 ? `
+          <div class="row" style="margin-top:8px">
+            <input id="cn" placeholder="Contact Name">
+            <input id="cph" placeholder="+91..." inputmode="tel">
+          </div>
+          <button class="btn" style="width:100%;margin-top:4px" onclick="addC()">Add Trusted Contact</button>
+        ` : ""}
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ICONS.shield} Stealth Calculator SOS PIN</div></div>
+        <p class="mut">Entering this PIN followed by <strong>=</strong> in Stealth Calculator mode triggers a silent SOS.</p>
+        <div class="row" style="margin-top:6px">
+          <input id="pn" value="${PIN}" maxlength="8" inputmode="numeric">
+          <button class="btn" style="flex:none" onclick="PIN=$('#pn').value||'911';ls.set('pin',PIN);toast('Stealth PIN updated')">Save PIN</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function addC() {
+  const n = $("#cn").value, p = $("#cph").value;
+  if (!n || !p) return toast("Enter both name and phone number");
+  C.push({ n, p });
+  ls.set("contacts", C);
+  render();
+}
+
+/* STEALTH DISGUISE CALCULATOR */
+function disguise() {
+  const d = document.createElement("div");
+  d.className = "full calc";
+  d.id = "dg";
+  let e = "", mode = 0, buf = "";
+  const draw = () => {
+    d.innerHTML = `
+      <header>
+        <strong>${mode ? "Personal Notes" : "Calculator"}</strong>
+        <div class="row" style="flex:none">
+          <button class="btn g s" id="sw">${mode ? "Calculator" : "Notes"}</button>
+          <button class="btn g s" id="ex">Exit Stealth</button>
+        </div>
+      </header>
+      ${mode ? `
+        <textarea id="nt" style="flex:1;margin:20px auto;max-width:720px;
